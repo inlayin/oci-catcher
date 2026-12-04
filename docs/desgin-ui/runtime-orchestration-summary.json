@@ -1,0 +1,1493 @@
+{
+  "schemaVersion": "2026.10.13.09.48.16",
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.10.13.09.48.16",
+    "version_source": "skill-release-manifest.json",
+    "release": "canonical-image-node-append-plugin-0.1.3",
+    "read_status": "ok"
+  },
+  "project": {
+    "resolvedLane": "complex_html_page",
+    "operation": "create",
+    "deviceType": "desktop",
+    "language": "zh-CN",
+    "viewportMode": "app-shell",
+    "operatingMode": "free-explore",
+    "dashboardMode": true,
+    "brandPrefix": "oci",
+    "selectedIntentWorkflowRead": true,
+    "intentProfile": {
+      "caseFamily": "free_exploration",
+      "sourceType": "text",
+      "multiPage": true,
+      "pageCount": 6,
+      "complexity": "multi-page-app-shell"
+    },
+    "contextRequirementsLoaded": [
+      {
+        "path": "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/page-rendering-quality-gate.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/design-artifact-validation.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/delivery-evidence-contract.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "visual-experience/visual-experience-guidelines.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "visual-experience/visual-checkpoint-protocol.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      }
+    ],
+    "contextReadScope": {
+      "scopeClass": "main-agent-orchestration",
+      "lane": "complex_html_page",
+      "declaredBeforeDispatch": true,
+      "notes": "Only orchestration-scope files plus lane context requirements were read before dispatch."
+    },
+    "readScopeLedger": [
+      {
+        "actor": "page-sub-agent",
+        "lane": "complex_html_page",
+        "path": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "reason": "page runtime guide",
+        "scopeClass": "page-runtime",
+        "declaredBeforeRead": true,
+        "recordedAt": "2026-12-04T03:06:27.277Z",
+        "nodeId": "page-overview",
+        "htmlSrc": "pages/overview.html"
+      },
+      {
+        "actor": "page-sub-agent",
+        "lane": "complex_html_page",
+        "path": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md",
+        "reason": "dispatch contract",
+        "scopeClass": "dispatch-contract",
+        "declaredBeforeRead": true,
+        "recordedAt": "2026-12-04T03:06:27.277Z",
+        "nodeId": "page-overview",
+        "htmlSrc": "pages/overview.html"
+      },
+      {
+        "actor": "page-sub-agent",
+        "lane": "complex_html_page",
+        "path": "delivery-quality/page-density-guidelines.md",
+        "reason": "task-driven dense control layout",
+        "ownerLane": "complex_html_page",
+        "scopeClass": "supplementary",
+        "declaredBeforeRead": true,
+        "recordedAt": "2026-12-04T03:06:27.277Z",
+        "nodeId": "page-hunt",
+        "htmlSrc": "pages/hunt.html"
+      }
+    ],
+    "dispatchPreflightManifest": [
+      {
+        "recorded_at": "2026-12-04T03:06:27.277Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-overview",
+        "htmlSrc": "pages/overview.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/overview.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/overview.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design",
+          "deterministicToolDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui' --node-id='page-overview' --html-src='pages/overview.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css",
+        "htmlFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/overview.html",
+        "brandPrefix": "oci",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/overview.html' --title='总览' --lang='zh-CN' --prefix='oci'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "app-shell",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "oci-arm-catcher-ui.design": "28a91648f7666d50529e75c778c99e175b4f6f254af59ab6fe9edb677277e85f"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-12-04T03:06:27.277Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-hunt",
+        "htmlSrc": "pages/hunt.html",
+        "supplementaryReads": [
+          {
+            "path": "delivery-quality/page-density-guidelines.md",
+            "reason": "task-driven dense control layout",
+            "ownerLane": "complex_html_page"
+          }
+        ],
+        "allowedWritePaths": [
+          "pages/hunt.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/hunt.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design",
+          "deterministicToolDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui' --node-id='page-hunt' --html-src='pages/hunt.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css",
+        "htmlFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/hunt.html",
+        "brandPrefix": "oci",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/hunt.html' --title='抢机任务' --lang='zh-CN' --prefix='oci'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "app-shell",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "oci-arm-catcher-ui.design": "28a91648f7666d50529e75c778c99e175b4f6f254af59ab6fe9edb677277e85f"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-12-04T03:06:27.277Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-instances",
+        "htmlSrc": "pages/instances.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/instances.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/instances.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design",
+          "deterministicToolDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui' --node-id='page-instances' --html-src='pages/instances.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css",
+        "htmlFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/instances.html",
+        "brandPrefix": "oci",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/instances.html' --title='实例' --lang='zh-CN' --prefix='oci'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "app-shell",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "oci-arm-catcher-ui.design": "28a91648f7666d50529e75c778c99e175b4f6f254af59ab6fe9edb677277e85f"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-12-04T03:06:27.277Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-logs",
+        "htmlSrc": "pages/logs.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/logs.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/logs.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design",
+          "deterministicToolDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui' --node-id='page-logs' --html-src='pages/logs.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css",
+        "htmlFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/logs.html",
+        "brandPrefix": "oci",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/logs.html' --title='日志' --lang='zh-CN' --prefix='oci'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "app-shell",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "oci-arm-catcher-ui.design": "28a91648f7666d50529e75c778c99e175b4f6f254af59ab6fe9edb677277e85f"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-12-04T03:06:27.277Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-config",
+        "htmlSrc": "pages/config.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/config.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/config.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design",
+          "deterministicToolDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui' --node-id='page-config' --html-src='pages/config.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css",
+        "htmlFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/config.html",
+        "brandPrefix": "oci",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/config.html' --title='配置' --lang='zh-CN' --prefix='oci'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "app-shell",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "oci-arm-catcher-ui.design": "28a91648f7666d50529e75c778c99e175b4f6f254af59ab6fe9edb677277e85f"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-12-04T03:06:27.277Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-settings",
+        "htmlSrc": "pages/settings.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/settings.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/settings.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design",
+          "deterministicToolDir": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui' --node-id='page-settings' --html-src='pages/settings.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css",
+        "htmlFilePath": "/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/settings.html",
+        "brandPrefix": "oci",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/home/ouyu/.trae-cn/plugins/trae-remote-official/trae-design/0.1.3/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/colors_and_type.css' '/home/ouyu/Documents/Trae-CN/temp_20261204_01/oci-arm-catcher-ui/pages/settings.html' --title='设置' --lang='zh-CN' --prefix='oci'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "app-shell",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "oci-arm-catcher-ui.design": "28a91648f7666d50529e75c778c99e175b4f6f254af59ab6fe9edb677277e85f"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      }
+    ],
+    "validationRunDiscipline": {
+      "maxFullValidationRuns": 2,
+      "softWarningsTriggerRepair": false,
+      "blockingRepairMode": "targeted-once",
+      "forbiddenRepairTriggers": [
+        "soft-warning-only",
+        "provenance-warning-only",
+        "style-warning-only"
+      ]
+    },
+    "validationHistory": [
+      {
+        "reportPath": "validation-report.json",
+        "reportHash": "2889eefb7d05184bebd3c78a85a7d7c0a5b6b17a374e8a02728997737985f964",
+        "checkedAt": "2026-12-04T03:12:22.922Z",
+        "success": false,
+        "exitCode": 1,
+        "renderBlockingErrorCount": 7,
+        "repairPlanHints": [],
+        "errorSignatures": [
+          {
+            "errorClass": "artifact-readiness",
+            "normalized": "[design-file] Validation failed for .design file batch: ======================================== [FAIL] Validation failed ---------------------------------------- Found 2 issues: 1. [data[1].devMetadata.interactions[0].domId] domId \"cta-view-instances\" is registered in .design but not found in HTML file \"pages/hunt.html\". Fix: add data-dom-id=\"cta-view-instances\" to the corresponding element in the HTML file, or remove this interaction entry if the link no longer exists. 2. [require-interactions] domId \"cta-view-instances\" expected in \"pages/hunt.html\" but data-dom-id=\"cta-view-instances\" not found in the HTML file. Fix: add data-dom-id=\"cta-view-instances\" to the intended interactive element. ========================================",
+            "signature": "3eb7eedc1105d10fd37988a2ff4f8ada68d97091d933dbc6c39cbb9f1f313011"
+          },
+          {
+            "errorClass": "artifact-readiness",
+            "normalized": "[dispatch-changed-files] pages/overview.html: controlled file changed after dispatch preflight without mainAgentPostDispatchMutations evidence: oci-arm-catcher-ui.design",
+            "signature": "dbf004cd98c208f8b989edf2303166d63838990da920ea0462e4658e60bc9b38"
+          },
+          {
+            "errorClass": "artifact-readiness",
+            "normalized": "[dispatch-changed-files] pages/hunt.html: controlled file changed after dispatch preflight without mainAgentPostDispatchMutations evidence: oci-arm-catcher-ui.design",
+            "signature": "fe540d49a9c9a85fabdced94d2b439daaaf195b7d3145f4792ec06f22f40ded9"
+          },
+          {
+            "errorClass": "artifact-readiness",
+            "normalized": "[dispatch-changed-files] pages/instances.html: controlled file changed after dispatch preflight without mainAgentPostDispatchMutations evidence: oci-arm-catcher-ui.design",
+            "signature": "709fa5e6a668dc044b56d157dc816c784986d02149c3b0f23976e3dd42a89ed8"
+          },
+          {
+            "errorClass": "artifact-readiness",
+            "normalized": "[dispatch-changed-files] pages/logs.html: controlled file changed after dispatch preflight without mainAgentPostDispatchMutations evidence: oci-arm-catcher-ui.design",
+            "signature": "d6383daa3e98bc64363535e2680dc428fa941100a7ce54c2b5226ec252e8ca90"
+          },
+          {
+            "errorClass": "artifact-readiness",
+            "normalized": "[dispatch-changed-files] pages/config.html: controlled file changed after dispatch preflight without mainAgentPostDispatchMutations evidence: oci-arm-catcher-ui.design",
+            "signature": "aef273f552b7c12795adfc44b7f114c8ca79d85fd045cf78baad16ef3d7612ec"
+          },
+          {
+            "errorClass": "artifact-readiness",
+            "normalized": "[dispatch-changed-files] pages/settings.html: controlled file changed after dispatch preflight without mainAgentPostDispatchMutations evidence: oci-arm-catcher-ui.design",
+            "signature": "29fc69c892aa81aae23372eb2e58a1bf7f8fbb2cd822dd79611c2fdd039d4c17"
+          }
+        ],
+        "terminalState": null
+      },
+      {
+        "reportPath": "validation-report.json",
+        "reportHash": "18fcc4710b207d8f0829aa66d1f8885c52dd02ddb7f83d2a6a0884e9384e8716",
+        "checkedAt": "2026-12-04T03:13:09.363Z",
+        "success": true,
+        "exitCode": 0,
+        "renderBlockingErrorCount": 0,
+        "repairPlanHints": [],
+        "errorSignatures": [],
+        "terminalState": null
+      }
+    ],
+    "validationRepairLedger": [
+      {
+        "failedReportPath": "validation-report.json",
+        "failedReportHash": "2889eefb7d05184bebd3c78a85a7d7c0a5b6b17a374e8a02728997737985f964",
+        "repairWorkflowReadPath": "intent-workflows/intent-project-mutation/main-agent-repair-workflow.md",
+        "repairStartedAt": "2026-12-04T03:13:04.624Z",
+        "repairEntryStatus": "revalidated-success",
+        "ownerTriage": [
+          {
+            "owner": "main-agent",
+            "errorClass": "artifact-readiness",
+            "affectedFiles": [],
+            "repairScope": "repair_design_registration_or_file_reference_only",
+            "strategy": "read .design and affected file metadata only"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "artifact-readiness",
+            "affectedFiles": [],
+            "repairScope": "repair_design_registration_or_file_reference_only",
+            "strategy": "read .design and affected file metadata only"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "artifact-readiness",
+            "affectedFiles": [],
+            "repairScope": "repair_design_registration_or_file_reference_only",
+            "strategy": "read .design and affected file metadata only"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "artifact-readiness",
+            "affectedFiles": [],
+            "repairScope": "repair_design_registration_or_file_reference_only",
+            "strategy": "read .design and affected file metadata only"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "artifact-readiness",
+            "affectedFiles": [],
+            "repairScope": "repair_design_registration_or_file_reference_only",
+            "strategy": "read .design and affected file metadata only"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "artifact-readiness",
+            "affectedFiles": [],
+            "repairScope": "repair_design_registration_or_file_reference_only",
+            "strategy": "read .design and affected file metadata only"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "artifact-readiness",
+            "affectedFiles": [],
+            "repairScope": "repair_design_registration_or_file_reference_only",
+            "strategy": "read .design and affected file metadata only"
+          }
+        ],
+        "repairPlanHints": [],
+        "repairActions": [
+          {
+            "owner": "main-agent",
+            "errorClass": "artifact-readiness",
+            "affectedFiles": [
+              "pages/hunt.html",
+              "oci-arm-catcher-ui.design"
+            ],
+            "action": "repair_design_registration_or_file_reference_only",
+            "observedFileHashes": [
+              {
+                "path": "pages/hunt.html",
+                "hash": "331b79d4913154b83f56101f2629407341f5f7ab22f4f727fc8e7e8c1626e0e4"
+              },
+              {
+                "path": "oci-arm-catcher-ui.design",
+                "hash": "8b6f8fc4750e0be13108342f550e72ed698fb60d12805ba59f3df18c627476a5"
+              }
+            ],
+            "preEditFileHashes": [],
+            "postEditFileHashes": [],
+            "repairOwnedFields": [
+              "artifact-readiness"
+            ],
+            "recordedAt": "2026-12-04T03:13:04.659Z",
+            "repairActionTableRequired": true
+          }
+        ],
+        "revalidationReportPath": "validation-report.json",
+        "revalidationReportHash": "18fcc4710b207d8f0829aa66d1f8885c52dd02ddb7f83d2a6a0884e9384e8716",
+        "revalidationSuccess": true,
+        "blockedReason": null,
+        "revalidationRecordedAt": "2026-12-04T03:13:15.473Z"
+      }
+    ],
+    "validationSnapshot": {},
+    "artifactReadinessEvidence": {},
+    "lowValueCallWatchdog": {
+      "applies": true,
+      "noProgressNextAction": "enter_readiness_or_blocked_summary"
+    },
+    "styleDefinitionBrief": "桌面端运维控制台：深色中性底 + 单一琥珀主色，Inter/思源黑体，密集但克制的仪表盘节奏。",
+    "designRead": "Task-driven desktop console / self-hosters / calm technical / dense / avoid neon gradients and card walls.",
+    "designDials": {
+      "layoutVariance": 2,
+      "motionIntensity": 2,
+      "visualDensity": 4
+    },
+    "visualQualityCheckpoints": [
+      {
+        "checkpointId": "vq-anchor",
+        "dimension": "visual-anchor",
+        "expected": "左侧固定导航 + 顶部栏构成稳定应用外壳，主内容区以状态卡与容量雷达作为视觉锚点",
+        "evidenceTarget": "pages/overview.html#status-hero"
+      },
+      {
+        "checkpointId": "vq-hierarchy",
+        "dimension": "information-hierarchy",
+        "expected": "页面标题、任务状态、关键指标、操作按钮按重要性分层，单屏可在一秒内读懂当前抢占态势",
+        "evidenceTarget": "pages/overview.html#page-head"
+      },
+      {
+        "checkpointId": "vq-structure",
+        "dimension": "composition-structure",
+        "expected": "以 2:1 主次分栏组织任务与配置信息，表格和日志使用统一行高与分隔线，避免等权卡片墙",
+        "evidenceTarget": "pages/hunt.html#task-layout"
+      },
+      {
+        "checkpointId": "vq-implementation",
+        "dimension": "implementation-strategy",
+        "expected": "纯 HTML/CSS + Lucide 图标实现，无大图依赖；状态色仅用于真实状态，静态面板使用边框分层",
+        "evidenceTarget": "pages/instances.html#instance-detail"
+      }
+    ],
+    "cssPreflightEvidence": {
+      "status": "passed",
+      "brandPrefix": "oci",
+      "prefixMode": "standard",
+      "theme": "dark",
+      "semanticTokenFallback": true,
+      "themeInline": true,
+      "artifactPath": ".preflight/preflight.html",
+      "checkedAt": "2026-12-04T03:05:27.391Z"
+    },
+    "sharedProjectShellContract": {
+      "applies": true,
+      "shellType": "sidebar-topbar-app-shell",
+      "sidebarWidth": "248px",
+      "topbarHeight": "68px",
+      "navigationItems": [
+        {
+          "key": "overview",
+          "label": "总览",
+          "icon": "layout-dashboard",
+          "targetPageId": "page-overview"
+        },
+        {
+          "key": "hunt",
+          "label": "抢机任务",
+          "icon": "radar",
+          "targetPageId": "page-hunt"
+        },
+        {
+          "key": "instances",
+          "label": "实例",
+          "icon": "server",
+          "targetPageId": "page-instances"
+        },
+        {
+          "key": "logs",
+          "label": "日志",
+          "icon": "scroll-text",
+          "targetPageId": "page-logs"
+        },
+        {
+          "key": "config",
+          "label": "配置",
+          "icon": "sliders-horizontal",
+          "targetPageId": "page-config"
+        },
+        {
+          "key": "settings",
+          "label": "设置",
+          "icon": "settings",
+          "targetPageId": "page-settings"
+        }
+      ],
+      "activeStateRule": "active nav item uses primary text + primary-soft background + 2px left primary bar; geometry stays identical",
+      "primaryColorSystem": "single amber primary hue; state colors only for real status",
+      "typeSystem": {
+        "sans": "Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif",
+        "mono": "JetBrains Mono, SFMono-Regular, Cascadia Code, Consolas, monospace",
+        "scale": "page-title 24 / card-title 13 / body 12.5 / caption 11 / mono 11"
+      },
+      "radiusScale": {
+        "small": "4px",
+        "medium": "8px",
+        "large": "12px"
+      },
+      "surfaceDepthModel": "static surfaces are border-led; shadows only for floating layers"
+    },
+    "generationTree": {
+      "nodeId": "gen-project-shell",
+      "kind": "project-shell",
+      "pageIds": [
+        "page-overview",
+        "page-hunt",
+        "page-instances",
+        "page-logs",
+        "page-config",
+        "page-settings"
+      ],
+      "output": "partials/project-shell.html",
+      "sharedRegions": [
+        "sidebar",
+        "topbar",
+        "app-shell frame",
+        "design tokens",
+        "nav active-state styling"
+      ],
+      "privateRegions": [],
+      "mutableSlots": [
+        "activeNavItem",
+        "crumbCurrent",
+        "pageContent"
+      ],
+      "status": "generated",
+      "children": [
+        {
+          "nodeId": "gen-page-overview",
+          "kind": "page-leaf",
+          "pageIds": [
+            "page-overview"
+          ],
+          "output": "pages/overview.html",
+          "sharedRegions": [
+            "from gen-project-shell"
+          ],
+          "privateRegions": [
+            "status hero",
+            "KPI strip",
+            "capacity radar",
+            "task summary",
+            "event timeline",
+            "instance summary"
+          ],
+          "mutableSlots": [
+            "activeNavItem",
+            "crumbCurrent",
+            "pageContent"
+          ],
+          "status": "generated",
+          "children": []
+        },
+        {
+          "nodeId": "gen-page-hunt",
+          "kind": "page-leaf",
+          "pageIds": [
+            "page-hunt"
+          ],
+          "output": "pages/hunt.html",
+          "sharedRegions": [
+            "from gen-project-shell"
+          ],
+          "privateRegions": [
+            "run control",
+            "attempt countdown",
+            "AD rotation",
+            "task params",
+            "attempt stream"
+          ],
+          "mutableSlots": [
+            "activeNavItem",
+            "crumbCurrent",
+            "pageContent"
+          ],
+          "status": "generated",
+          "children": []
+        },
+        {
+          "nodeId": "gen-page-instances",
+          "kind": "page-leaf",
+          "pageIds": [
+            "page-instances"
+          ],
+          "output": "pages/instances.html",
+          "sharedRegions": [
+            "from gen-project-shell"
+          ],
+          "privateRegions": [
+            "instance KPI row",
+            "instance table",
+            "instance detail",
+            "idle protection",
+            "free quota"
+          ],
+          "mutableSlots": [
+            "activeNavItem",
+            "crumbCurrent",
+            "pageContent"
+          ],
+          "status": "generated",
+          "children": []
+        },
+        {
+          "nodeId": "gen-page-logs",
+          "kind": "page-leaf",
+          "pageIds": [
+            "page-logs"
+          ],
+          "output": "pages/logs.html",
+          "sharedRegions": [
+            "from gen-project-shell"
+          ],
+          "privateRegions": [
+            "log toolbar",
+            "log table",
+            "log footer"
+          ],
+          "mutableSlots": [
+            "activeNavItem",
+            "crumbCurrent",
+            "pageContent"
+          ],
+          "status": "generated",
+          "children": []
+        },
+        {
+          "nodeId": "gen-page-config",
+          "kind": "page-leaf",
+          "pageIds": [
+            "page-config"
+          ],
+          "output": "pages/config.html",
+          "sharedRegions": [
+            "from gen-project-shell"
+          ],
+          "privateRegions": [
+            "discover card",
+            "credential form",
+            "resource form",
+            "shape form",
+            "retry strategy"
+          ],
+          "mutableSlots": [
+            "activeNavItem",
+            "crumbCurrent",
+            "pageContent"
+          ],
+          "status": "generated",
+          "children": []
+        },
+        {
+          "nodeId": "gen-page-settings",
+          "kind": "page-leaf",
+          "pageIds": [
+            "page-settings"
+          ],
+          "output": "pages/settings.html",
+          "sharedRegions": [
+            "from gen-project-shell"
+          ],
+          "privateRegions": [
+            "profile management",
+            "notification settings",
+            "runtime settings",
+            "about",
+            "danger zone"
+          ],
+          "mutableSlots": [
+            "activeNavItem",
+            "crumbCurrent",
+            "pageContent"
+          ],
+          "status": "generated",
+          "children": []
+        }
+      ]
+    },
+    "expectedDispatches": [
+      {
+        "nodeId": "page-overview",
+        "pageId": "page-overview",
+        "targetPageId": "page-overview",
+        "htmlSrc": "pages/overview.html",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/overview.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "main-agent-in-context-01",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-12-04T03:12:56.989Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-hunt",
+        "pageId": "page-hunt",
+        "targetPageId": "page-hunt",
+        "htmlSrc": "pages/hunt.html",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/hunt.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "main-agent-in-context-01",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-12-04T03:11:53.075Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-instances",
+        "pageId": "page-instances",
+        "targetPageId": "page-instances",
+        "htmlSrc": "pages/instances.html",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/instances.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "main-agent-in-context-01",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-12-04T03:11:53.113Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-logs",
+        "pageId": "page-logs",
+        "targetPageId": "page-logs",
+        "htmlSrc": "pages/logs.html",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/logs.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "main-agent-in-context-01",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-12-04T03:11:53.147Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-config",
+        "pageId": "page-config",
+        "targetPageId": "page-config",
+        "htmlSrc": "pages/config.html",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/config.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "main-agent-in-context-01",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-12-04T03:11:53.187Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-settings",
+        "pageId": "page-settings",
+        "targetPageId": "page-settings",
+        "htmlSrc": "pages/settings.html",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/settings.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "main-agent-in-context-01",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-12-04T03:11:53.220Z",
+        "source": "record-dispatch-completion.mjs"
+      }
+    ],
+    "mainAgentPostDispatchMutations": [
+      {
+        "path": "oci-arm-catcher-ui.design",
+        "reason": "registered page interactions and wiring after page generation",
+        "owner": "main-agent",
+        "recordedAt": "2026-12-04T03:12:56.989Z",
+        "source": "record-dispatch-completion.mjs"
+      }
+    ],
+    "wiringRegistrationEvidence": {
+      "expectedDomIds": [
+        "cta-open-hunt:overview.html",
+        "cta-view-instances:overview.html",
+        "cta-view-instances:hunt.html",
+        "cta-view-logs:instances.html"
+      ],
+      "allExpectedDomIdsRegistered": true,
+      "missingDomIds": []
+    },
+    "repairEntryEvidence": [
+      {
+        "failedReportPath": "validation-report.json",
+        "failedReportHash": "2889eefb7d05184bebd3c78a85a7d7c0a5b6b17a374e8a02728997737985f964",
+        "repairWorkflowReadPath": "intent-workflows/intent-project-mutation/main-agent-repair-workflow.md",
+        "repairStartedAt": "2026-12-04T03:13:04.624Z",
+        "ledgerIndex": 0,
+        "ownerTriageCount": 7,
+        "repairActionCount": 1,
+        "revalidationReportPath": "validation-report.json",
+        "revalidationReportHash": "18fcc4710b207d8f0829aa66d1f8885c52dd02ddb7f83d2a6a0884e9384e8716",
+        "revalidationSuccess": true
+      }
+    ]
+  },
+  "designSource": {
+    "operatingMode": "free-explore",
+    "brandPrefix": "oci",
+    "cssFilePath": "colors_and_type.css",
+    "theme": "dark",
+    "styleConstraints": {
+      "radiusMax": 16,
+      "staticShadowAlphaMax": 0.05,
+      "singlePrimaryHue": true,
+      "iconLibrary": "lucide"
+    }
+  },
+  "pages": [
+    {
+      "nodeId": "page-overview",
+      "htmlSrc": "pages/overview.html",
+      "title": "总览",
+      "pageType": "information-dense",
+      "viewportMode": "app-shell",
+      "visualNorthStar": "一屏看清抢占是否在跑、跑得怎么样、下一步做什么",
+      "compositionPattern": "KPIs above, status hero first, 2:1 main/side split",
+      "continuityAnchors": [
+        "sidebar + topbar app shell",
+        "single amber primary CTA style",
+        "border-led card surfaces",
+        "11-13px dense type rhythm"
+      ],
+      "chartsRequired": false,
+      "supplementaryReads": []
+    },
+    {
+      "nodeId": "page-hunt",
+      "htmlSrc": "pages/hunt.html",
+      "title": "抢机任务",
+      "pageType": "task-driven",
+      "viewportMode": "app-shell",
+      "visualNorthStar": "像操作一台正在运转的机器一样控制抢机任务",
+      "compositionPattern": "run-control hero + 2:1 control/params split",
+      "continuityAnchors": [
+        "sidebar + topbar app shell",
+        "single amber primary CTA style",
+        "border-led card surfaces",
+        "11-13px dense type rhythm"
+      ],
+      "chartsRequired": false,
+      "supplementaryReads": [
+        {
+          "path": "delivery-quality/page-density-guidelines.md",
+          "reason": "task-driven dense control layout",
+          "ownerLane": "complex_html_page"
+        }
+      ]
+    },
+    {
+      "nodeId": "page-instances",
+      "htmlSrc": "pages/instances.html",
+      "title": "实例",
+      "pageType": "information-dense",
+      "viewportMode": "app-shell",
+      "visualNorthStar": "把已抢到的实例、空闲风险和免费额度放在同一视线内",
+      "compositionPattern": "KPI strip + table + detail side panel",
+      "continuityAnchors": [
+        "sidebar + topbar app shell",
+        "single amber primary CTA style",
+        "border-led card surfaces",
+        "11-13px dense type rhythm"
+      ],
+      "chartsRequired": false,
+      "supplementaryReads": []
+    },
+    {
+      "nodeId": "page-logs",
+      "htmlSrc": "pages/logs.html",
+      "title": "日志",
+      "pageType": "information-dense",
+      "viewportMode": "app-shell",
+      "visualNorthStar": "让用户像读终端一样快速定位一次失败尝试的原因",
+      "compositionPattern": "toolbar + full-width log stream + status footer",
+      "continuityAnchors": [
+        "sidebar + topbar app shell",
+        "single amber primary CTA style",
+        "border-led card surfaces",
+        "11-13px dense type rhythm"
+      ],
+      "chartsRequired": false,
+      "supplementaryReads": []
+    },
+    {
+      "nodeId": "page-config",
+      "htmlSrc": "pages/config.html",
+      "title": "配置",
+      "pageType": "task-driven",
+      "viewportMode": "app-shell",
+      "visualNorthStar": "把 discover 的自动发现和手动填写合成一条不会填错的路径",
+      "compositionPattern": "discover rail + grouped form sections",
+      "continuityAnchors": [
+        "sidebar + topbar app shell",
+        "single amber primary CTA style",
+        "border-led card surfaces",
+        "11-13px dense type rhythm"
+      ],
+      "chartsRequired": false,
+      "supplementaryReads": []
+    },
+    {
+      "nodeId": "page-settings",
+      "htmlSrc": "pages/settings.html",
+      "title": "设置",
+      "pageType": "task-driven",
+      "viewportMode": "app-shell",
+      "visualNorthStar": "租户、通知、运行方式集中管理，危险操作可辨识",
+      "compositionPattern": "stacked settings sections with right-aligned controls",
+      "continuityAnchors": [
+        "sidebar + topbar app shell",
+        "single amber primary CTA style",
+        "border-led card surfaces",
+        "11-13px dense type rhythm"
+      ],
+      "chartsRequired": false,
+      "supplementaryReads": []
+    }
+  ]
+}

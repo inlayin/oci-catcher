@@ -1,0 +1,354 @@
+{
+  "data": [
+    {
+      "id": "page-overview",
+      "title": "总览",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1796353527391,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-04a02c02",
+          "measuredAt": 1796354049587
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/overview.html",
+        "interactions": [
+          {
+            "domId": "cta-open-hunt",
+            "targetPageId": "page-hunt",
+            "transitionLabel": "进入抢机任务"
+          },
+          {
+            "domId": "cta-view-instances",
+            "targetPageId": "page-instances",
+            "transitionLabel": "查看实例"
+          },
+          {
+            "domId": "nav-hunt",
+            "targetPageId": "page-hunt",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-instances",
+            "targetPageId": "page-instances",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-logs",
+            "targetPageId": "page-logs",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-config",
+            "targetPageId": "page-config",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-hunt",
+      "title": "抢机任务",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1796353527391,
+      "canvasData": {
+        "x": 480,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-c84a9a37",
+          "measuredAt": 1796354049587
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/hunt.html",
+        "interactions": [
+          {
+            "domId": "cta-view-instances",
+            "targetPageId": "page-instances",
+            "transitionLabel": "查看实例"
+          },
+          {
+            "domId": "nav-overview",
+            "targetPageId": "page-overview",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-instances",
+            "targetPageId": "page-instances",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-logs",
+            "targetPageId": "page-logs",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-config",
+            "targetPageId": "page-config",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-instances",
+      "title": "实例",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1796353527391,
+      "canvasData": {
+        "x": 960,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-d6cc8a9b",
+          "measuredAt": 1796354049587
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/instances.html",
+        "interactions": [
+          {
+            "domId": "cta-view-logs",
+            "targetPageId": "page-logs",
+            "transitionLabel": "查看日志"
+          },
+          {
+            "domId": "nav-overview",
+            "targetPageId": "page-overview",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-hunt",
+            "targetPageId": "page-hunt",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-logs",
+            "targetPageId": "page-logs",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-config",
+            "targetPageId": "page-config",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-logs",
+      "title": "日志",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1796353527391,
+      "canvasData": {
+        "x": 1440,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-4d673246",
+          "measuredAt": 1796354049587
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/logs.html",
+        "interactions": [
+          {
+            "domId": "nav-overview",
+            "targetPageId": "page-overview",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-hunt",
+            "targetPageId": "page-hunt",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-instances",
+            "targetPageId": "page-instances",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-config",
+            "targetPageId": "page-config",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-config",
+      "title": "配置",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1796353527391,
+      "canvasData": {
+        "x": 0,
+        "y": 373,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-b35f8770",
+          "measuredAt": 1796354049587
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/config.html",
+        "interactions": [
+          {
+            "domId": "nav-overview",
+            "targetPageId": "page-overview",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-hunt",
+            "targetPageId": "page-hunt",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-instances",
+            "targetPageId": "page-instances",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-logs",
+            "targetPageId": "page-logs",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-settings",
+      "title": "设置",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1796353527391,
+      "canvasData": {
+        "x": 480,
+        "y": 373,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-53416d2a",
+          "measuredAt": 1796354049587
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/settings.html",
+        "interactions": [
+          {
+            "domId": "nav-overview",
+            "targetPageId": "page-overview",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-hunt",
+            "targetPageId": "page-hunt",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-instances",
+            "targetPageId": "page-instances",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-logs",
+            "targetPageId": "page-logs",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          },
+          {
+            "domId": "nav-config",
+            "targetPageId": "page-config",
+            "hideEdge": true,
+            "transitionLabel": "导航"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "OCI Arm Catcher 控制台",
+    "designLibrary": null
+  }
+}

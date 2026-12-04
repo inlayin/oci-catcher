@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"OCI Arm Catcher 主窗口权限","local":true,"windows":["main"],"permissions":["core:default","core:window:allow-start-dragging","opener:default","notification:default","dialog:default","autostart:allow-enable","autostart:allow-disable","autostart:allow-is-enabled"]}}

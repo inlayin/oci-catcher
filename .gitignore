@@ -1,0 +1,22 @@
+# Dependencies and build products
+pc/node_modules/
+pc/dist/
+pc/src-tauri/target/
+release-artifacts/
+__pycache__/
+*.py[cod]
+
+# Local credentials and environment files
+.oci/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local editor / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

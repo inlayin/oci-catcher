@@ -1,0 +1,80 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": ["page-overview", "page-hunt", "page-instances", "page-logs", "page-config", "page-settings"],
+    "output": "partials/project-shell.html",
+    "sharedRegions": ["sidebar", "topbar", "app-shell frame", "design tokens", "nav active-state styling"],
+    "privateRegions": [],
+    "mutableSlots": ["activeNavItem", "crumbCurrent", "pageContent"],
+    "status": "generated",
+    "children": [
+      {
+        "nodeId": "gen-page-overview",
+        "kind": "page-leaf",
+        "pageIds": ["page-overview"],
+        "output": "pages/overview.html",
+        "sharedRegions": ["from gen-project-shell"],
+        "privateRegions": ["status hero", "KPI strip", "capacity radar", "task summary", "event timeline", "instance summary"],
+        "mutableSlots": ["activeNavItem", "crumbCurrent", "pageContent"],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-hunt",
+        "kind": "page-leaf",
+        "pageIds": ["page-hunt"],
+        "output": "pages/hunt.html",
+        "sharedRegions": ["from gen-project-shell"],
+        "privateRegions": ["run control", "attempt countdown", "AD rotation", "task params", "attempt stream"],
+        "mutableSlots": ["activeNavItem", "crumbCurrent", "pageContent"],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-instances",
+        "kind": "page-leaf",
+        "pageIds": ["page-instances"],
+        "output": "pages/instances.html",
+        "sharedRegions": ["from gen-project-shell"],
+        "privateRegions": ["instance KPI row", "instance table", "instance detail", "idle protection", "free quota"],
+        "mutableSlots": ["activeNavItem", "crumbCurrent", "pageContent"],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-logs",
+        "kind": "page-leaf",
+        "pageIds": ["page-logs"],
+        "output": "pages/logs.html",
+        "sharedRegions": ["from gen-project-shell"],
+        "privateRegions": ["log toolbar", "log table", "log footer"],
+        "mutableSlots": ["activeNavItem", "crumbCurrent", "pageContent"],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-config",
+        "kind": "page-leaf",
+        "pageIds": ["page-config"],
+        "output": "pages/config.html",
+        "sharedRegions": ["from gen-project-shell"],
+        "privateRegions": ["discover card", "credential form", "resource form", "shape form", "retry strategy"],
+        "mutableSlots": ["activeNavItem", "crumbCurrent", "pageContent"],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-settings",
+        "kind": "page-leaf",
+        "pageIds": ["page-settings"],
+        "output": "pages/settings.html",
+        "sharedRegions": ["from gen-project-shell"],
+        "privateRegions": ["profile management", "notification settings", "runtime settings", "about", "danger zone"],
+        "mutableSlots": ["activeNavItem", "crumbCurrent", "pageContent"],
+        "status": "generated",
+        "children": []
+      }
+    ]
+  }
+}

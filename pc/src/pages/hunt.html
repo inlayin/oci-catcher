@@ -1,0 +1,152 @@
+<section class="page-head">
+            <div>
+              <h2 class="page-title">抢机任务</h2>
+              <p class="page-desc" id="hunt-desc">正在加载任务参数…</p>
+            </div>
+            <div class="page-actions" id="hunt-actions"></div>
+          </section>
+
+          <section class="grid split-7-5" id="task-layout">
+            <div class="stack">
+
+              <div class="card">
+                <div class="card-body run-body">
+                  <div>
+                    <div class="hero-eyebrow" id="hunt-eyebrow"><span class="pulse"></span>RUNNING · 任务运行中</div>
+                    <h3 class="hero-title" id="hunt-title">正在加载…</h3>
+                    <p class="run-desc" id="hunt-run-desc">—</p>
+                    <div class="iv-row">
+                      <span class="iv-label">重试间隔</span>
+                      <div class="iv-chips" id="hunt-intervals" role="group" aria-label="重试间隔">
+                        <button class="iv-chip" type="button">1 分钟</button>
+                        <button class="iv-chip is-active" type="button">5 分钟</button>
+                        <button class="iv-chip" type="button">10 分钟</button>
+                      </div>
+                      <span class="iv-label" id="hunt-uptime">未运行</span>
+                    </div>
+                  </div>
+                  <div class="countdown-box">
+                    <div class="cd-value" id="hunt-countdown">—</div>
+                    <div class="cd-label">距下次尝试</div>
+                    <div class="cd-meta" id="hunt-next">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">可用域轮换</div>
+                    <div class="card-sub">按顺位依次尝试，命中容量后立即停止轮换</div>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" type="button" id="hunt-add-ad"><i data-lucide="plus"></i>添加可用域</button>
+                </div>
+                <div class="card-body" id="hunt-ad-list">
+                  <div class="ad-row">
+                    <span class="ad-grip"><i data-lucide="grip-vertical"></i></span>
+                    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="启用 AD-1"></button>
+                    <div class="row-main">
+                      <div class="row-title truncate-line">AD-1 · 春川一区</div>
+                      <div class="row-sub truncate-line mono">AP-CHUNCHEON-1-AD-1</div>
+                    </div>
+                    <span class="badge badge-warning">缺货</span>
+                    <span class="ad-order">顺位 1</span>
+                  </div>
+                  <div class="ad-row">
+                    <span class="ad-grip"><i data-lucide="grip-vertical"></i></span>
+                    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="启用 AD-2"></button>
+                    <div class="row-main">
+                      <div class="row-title truncate-line">AD-2 · 春川二区</div>
+                      <div class="row-sub truncate-line mono">AP-CHUNCHEON-1-AD-2</div>
+                    </div>
+                    <span class="badge badge-primary">尝试中</span>
+                    <span class="ad-order">顺位 2</span>
+                  </div>
+                  <div class="ad-row">
+                    <span class="ad-grip"><i data-lucide="grip-vertical"></i></span>
+                    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="启用 AD-3"></button>
+                    <div class="row-main">
+                      <div class="row-title truncate-line">AD-3 · 春川三区</div>
+                      <div class="row-sub truncate-line mono">AP-CHUNCHEON-1-AD-3</div>
+                    </div>
+                    <span class="badge badge-warning">缺货</span>
+                    <span class="ad-order">顺位 3</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">尝试流</div>
+                    <div class="card-sub" id="hunt-attempt-sub">最近 10 条 · 实时追加</div>
+                  </div>
+                  <div class="term-toolbar">
+                    <span class="term-chip">自动滚动</span>
+                    <button class="btn btn-ghost btn-sm" type="button" id="hunt-clear-stream"><i data-lucide="trash-2"></i>清空</button>
+                  </div>
+                </div>
+                <div class="terminal" style="margin: 16px 20px 20px; border-radius: var(--oci-radius-medium);">
+                  <div class="terminal-bar">
+                    <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+                    <span class="terminal-title">attempt-stream.log</span>
+                  </div>
+                  <div class="terminal-body" id="hunt-stream">
+                    <div class="log-line"><span class="log-time">11:47:03</span><span class="log-msg is-error">[error] InternalError: Out of host capacity. (AD-1)</span></div>
+                    <div class="log-line"><span class="log-time">11:47:03</span><span class="log-msg">[info] rotate availability domain → AD-2</span></div>
+                    <div class="log-line"><span class="log-time">11:47:02</span><span class="log-msg">[info] LaunchInstance shape=VM.Standard.A1.Flex ocpus=1 memory=6</span></div>
+                    <div class="log-line"><span class="log-time">11:47:02</span><span class="log-msg">[info] attempt 1285 start · opc-retry-token=opc-7f2a…9c</span></div>
+                    <div class="log-line"><span class="log-time">11:42:03</span><span class="log-msg is-error">[error] InternalError: Out of host capacity. (AD-3)</span></div>
+                    <div class="log-line"><span class="log-time">11:42:03</span><span class="log-msg">[info] rotate availability domain → AD-1</span></div>
+                    <div class="log-line"><span class="log-time">11:42:02</span><span class="log-msg">[info] LaunchInstance shape=VM.Standard.A1.Flex ocpus=1 memory=6</span></div>
+                    <div class="log-line"><span class="log-time">11:38:02</span><span class="log-msg is-warn">[warn] request timeout after 30s, retrying with same retry-token</span></div>
+                    <div class="log-line"><span class="log-time">11:38:02</span><span class="log-msg">[info] GET /20160918/instances → 200 (42ms)</span></div>
+                    <div class="log-line"><span class="log-time">11:37:58</span><span class="log-msg is-success">[ok] task heartbeat · 1284 attempts · uptime 2d06h</span></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">任务参数</div>
+                    <div class="card-sub" id="hunt-params-sub">来自配置</div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <dl class="kv" id="hunt-params-kv">
+                    <dt>Compartment</dt><dd class="mono truncate-line">ocid1.tenancy.…7kq</dd>
+                    <dt>Subnet</dt><dd class="mono truncate-line">ocid1.subnet.…m4p</dd>
+                    <dt>Image</dt><dd class="truncate-line">Oracle Linux 9 (aarch64)</dd>
+                    <dt>SSH Key</dt><dd class="mono truncate-line">~/.ssh/id_ed25519.pub</dd>
+                    <dt>启动盘</dt><dd>50 GB</dd>
+                    <dt>显示名称</dt><dd>arm-free-2</dd>
+                    <dt>最大尝试</dt><dd>无限</dd>
+                  </dl>
+                </div>
+                <div class="param-actions">
+                  <button class="btn btn-ghost" type="button" id="hunt-edit-params"><i data-lucide="sliders-horizontal"></i>编辑参数</button>
+                  <button class="btn btn-ghost" type="button" id="hunt-view-instances"><i data-lucide="server"></i>查看实例</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">运行说明</div>
+                </div>
+                <div class="card-body tips-list">
+                  <div class="tip-item"><i data-lucide="shield-check"></i><span>只有鉴权失败、OCID 错误、额度超限会立即停止，其余错误持续重试。</span></div>
+                  <div class="tip-item"><i data-lucide="rotate-cw"></i><span>网络错误会用同一重试令牌重发，避免开出第二台实例。</span></div>
+                  <div class="tip-item"><i data-lucide="timer"></i><span>窗口不可预测，建议保持 5 分钟轮询并关闭休眠。</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="app-foot">
+            <span>OCI Arm Catcher v0.4.2 · MIT 协议</span>
+            <span id="hunt-foot">任务未运行</span>
+          </footer>

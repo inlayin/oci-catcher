@@ -1,0 +1,236 @@
+<section class="page-head">
+            <div>
+              <h2 class="page-title">配置</h2>
+              <p class="page-desc">连接凭据与抢机参数 · 修改后需保存才会生效</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-soft" type="button" id="cfg-wizard"><i data-lucide="wand-sparkles"></i>初始化向导</button>
+              <button class="btn btn-ghost" type="button" id="cfg-check"><i data-lucide="shield-check"></i>校验连接</button>
+              <button class="btn btn-primary" type="button" id="cfg-save"><i data-lucide="save"></i>保存配置</button>
+            </div>
+          </section>
+
+          <section class="grid split-4-8">
+            <div class="stack">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">自动发现</div>
+                    <div class="card-sub">帮你查找资源，无需手动复制 OCID</div>
+                  </div>
+                  <span class="badge badge-neutral">只读</span>
+                </div>
+                <div class="card-body discover-body">
+                  <p class="discover-desc">使用右侧选择的 OCI 配置，在目标区间查找可用域、公网子网和兼容 A1 的系统镜像。区间留空时使用根区间。</p>
+                  <div class="field">
+                    <label class="label" for="discover-os">镜像系统</label>
+                    <select class="select" id="discover-os">
+                      <option>Oracle Linux 9（aarch64）</option>
+                      <option>Ubuntu 24.04（aarch64）</option>
+                      <option>Oracle Linux 8（aarch64）</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-soft" type="button" id="discover-run"><i data-lucide="terminal"></i>运行自动发现</button>
+                  <details class="resource-help"><summary>查看发现结果（配置片段）</summary><pre class="code-block" id="discover-code">尚未运行自动发现</pre></details>
+                  <div class="callout" id="discover-callout">
+                    <i data-lucide="info"></i>
+                    <span>自动发现不会创建或删除任何资源；结果仅用于填充下方表单。</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="callout is-warning">
+                <i data-lucide="alert-triangle"></i>
+                <span>凭据仅保存在本机 <span class="mono">~/.oci/config</span>，控制台不会上传私钥。</span>
+              </div>
+            </div>
+
+            <div class="form-stack">
+
+              <div class="callout" id="cfg-wizard-hint" hidden>
+                <i data-lucide="wand-sparkles"></i>
+                <span>第一次使用？点击右上角「初始化向导」，软件会生成 OCI API 密钥、写入 <span class="mono">~/.oci/config</span>，并生成 SSH 密钥。</span>
+              </div>
+
+              <div class="card form-card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">OCI 凭据</div>
+                    <div class="card-sub">与 oci setup config 使用同一份配置</div>
+                  </div>
+                  <span class="field-status" id="cfg-status"><i data-lucide="shield"></i>未校验</span>
+                </div>
+                <div class="card-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label" for="config-path">配置文件路径</label>
+                      <input class="input mono" id="config-path" type="text" value="~/.oci/config">
+                      <span class="helper">选择初始化向导写入的配置文件，默认 ~/.oci/config</span>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="profile">Profile</label>
+                      <select class="select" id="profile">
+                        <option>DEFAULT</option>
+                        <option>personal-free</option>
+                        <option>work-payg</option>
+                      </select>
+                      <span class="helper">多租户时可分别保存</span>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="region">当前区域 <span class="hint">Always Free 仅限主区域</span></label>
+                      <input class="input mono is-success" id="region" type="text" value="ap-chuncheon-1" readonly>
+                      <span class="helper is-success">与密钥指纹匹配 · 401 校验通过</span>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="key-file">OCI API 私钥</label>
+                      <input class="input mono" id="key-file" type="text" readonly value="~/.oci/oci_api_key.pem">
+                      <span class="helper">由所选 Profile 的 key_file 提供；需要更换时请使用初始化向导。暂不支持带密码的私钥。</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card form-card" id="resource-card">
+                <div class="card-head">
+                  <div><div class="card-title">资源定位</div><div class="card-sub">确定实例放在哪里，以及使用哪个系统</div></div>
+                  <button class="btn btn-soft btn-sm" type="button" id="resource-discover"><i data-lucide="wand-sparkles"></i>自动填写</button>
+                </div>
+                <div class="card-body">
+                  <div class="resource-guide">
+                    <b>第一次配置？先自动填写，再核对资源</b>
+                    <p>① 选择资源区间，或使用根区间 → ② 自动查找可用域、子网和 ARM 镜像 → ③ 生成 / 检查 SSH 公钥，保存配置。</p>
+                    <span>只读取现有资源，不会创建网络或实例。子网和镜像须匹配当前区域；区间本身不绑定区域。</span>
+                  </div>
+                  <div class="resource-feedback" id="resource-feedback" role="status" aria-live="polite" hidden></div>
+                  <div class="form-grid">
+                    <div class="field field-full">
+                      <label class="label" for="compartment">资源区间（Compartment ID） <span class="req">*</span></label>
+                      <div class="input-row"><input class="input mono" id="compartment" type="text" placeholder="ocid1.tenancy.… 或 ocid1.compartment.…" aria-describedby="compartment-help compartment-error"><button class="btn btn-ghost btn-sm" type="button" id="use-root">使用根区间</button></div>
+                      <span class="helper" id="compartment-help">没创建过区间？使用根区间即可，它的 ID 就是初始化时的 Tenancy OCID。</span>
+                      <span class="helper is-error" id="compartment-error" hidden></span>
+                      <details class="resource-help"><summary>在哪里找到区间 ID？</summary><p>根区间：OCI 右上角头像 →「Tenancy / 租户」→ 复制 OCID。自建区间：「身份与安全 → 区间」→ 打开目标区间，复制 OCID。不要填写 User OCID。</p><button class="btn btn-ghost btn-sm" type="button" data-console="identity/compartments">打开区间管理 <i data-lucide="external-link"></i></button></details>
+                    </div>
+                    <div class="field field-full">
+                      <label class="label">可用域 <span class="hint">自动读取账号的完整名称</span></label>
+                      <div class="ad-tags" id="ad-tags" aria-describedby="ad-help ad-error"></div>
+                      <span class="helper" id="ad-help">优先用「自动填写」，无需自己编写 AD-1、AD-2。高亮项参与轮换，点击名称可启用 / 停用。</span>
+                      <span class="helper is-error" id="ad-error" hidden></span>
+                    </div>
+                    <div class="field field-full">
+                      <label class="label" for="subnet">公网子网 ID <span class="req">*</span></label>
+                      <select class="select" id="subnet-choice" aria-label="选择发现的公网子网" hidden></select>
+                      <input class="input mono" id="subnet" type="text" placeholder="ocid1.subnet.…" aria-describedby="subnet-help subnet-error">
+                      <span class="helper" id="subnet-help">实例通过它连接网络。填写子网 OCID，不能填写 VCN OCID；须允许分配公网 IP。</span>
+                      <span class="helper is-error" id="subnet-error" hidden></span>
+                      <details class="resource-help" id="network-help"><summary>没有公网子网怎么办？</summary><p>到 OCI「网络 → 虚拟云网络」，在目标区间准备 VCN 和公网子网。需要 Internet Gateway，以及指向它的默认路由；SSH 登录还需要安全规则放行对应来源的 TCP 22 端口。准备好后重新自动填写。</p><button class="btn btn-ghost btn-sm" type="button" data-console="networking/vcns">打开虚拟云网络 <i data-lucide="external-link"></i></button></details>
+                    </div>
+                    <div class="field field-full">
+                      <label class="label" for="image">ARM 镜像 ID <span class="req">*</span></label>
+                      <select class="select" id="image-choice" aria-label="选择发现的 ARM 镜像" hidden></select>
+                      <input class="input mono" id="image" type="text" placeholder="ocid1.image.…" aria-describedby="image-help image-error">
+                      <span class="helper" id="image-help">这是实例的操作系统。先在左侧选择系统，再自动填写兼容 A1 的镜像。手动填写时请确认是 ARM / aarch64，而非 x86。</span>
+                      <span class="helper is-error" id="image-error" hidden></span>
+                    </div>
+                    <div class="field field-full">
+                      <label class="label" for="ssh-key">SSH 公钥文件 <span class="req">*</span></label>
+                      <div class="input-row"><input class="input mono" id="ssh-key" type="text" placeholder="~/.ssh/id_ed25519.pub" aria-describedby="ssh-help ssh-error"><button class="btn btn-ghost" type="button" id="cfg-gen-ssh"><i data-lucide="key-round"></i>生成 / 检查</button></div>
+                      <span class="helper" id="ssh-help">用于登录抢到的实例，填写本机公钥文件路径。通常以 .pub 结尾；与上方 OCI API 私钥用途不同。已有密钥会优先复用。</span>
+                      <span class="helper is-error" id="ssh-error" hidden></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card form-card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">实例规格</div>
+                    <div class="card-sub" id="spec-quota-summary"></div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="resource-guide" id="spec-account-note" role="status"></div>
+                  <div class="resource-feedback is-warning" id="spec-warning" role="status" hidden></div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label">OCPU <span class="req">*</span></label>
+                      <div class="stepper" id="stepper-ocpu">
+                        <button type="button" data-step="-1" aria-label="减少 OCPU">−</button>
+                        <span class="val" id="val-ocpu">2</span>
+                        <button type="button" data-step="1" aria-label="增加 OCPU">+</button>
+                      </div>
+                      <span class="helper" id="spec-cpu-hint"></span>
+                    </div>
+                    <div class="field">
+                      <label class="label">内存 <span class="req">*</span></label>
+                      <div class="stepper" id="stepper-memory">
+                        <button type="button" data-step="-1" aria-label="减少内存">−</button>
+                        <span class="val" id="val-memory">12 GB</span>
+                        <button type="button" data-step="1" aria-label="增加内存">+</button>
+                      </div>
+                      <span class="helper" id="spec-memory-hint"></span>
+                    </div>
+                    <div class="field">
+                      <label class="label">启动盘</label>
+                      <div class="stepper" id="stepper-boot">
+                        <button type="button" data-step="-1" aria-label="减少启动盘">−</button>
+                        <span class="val" id="val-boot">50 GB</span>
+                        <button type="button" data-step="1" aria-label="增加启动盘">+</button>
+                      </div>
+                      <span class="helper">200 GB 块存储由所有卷共享</span>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="display-name">显示名称</label>
+                      <input class="input" id="display-name" type="text" value="arm-free-2">
+                      <span class="helper">创建后在 OCI 控制台可见</span>
+                    </div>
+                  </div>
+                  <div class="resource-spec-actions">
+                    <button class="btn btn-soft btn-sm" type="button" id="spec-use-allowance">使用该账户的参考规格</button>
+                    <button class="btn btn-ghost btn-sm" type="button" id="spec-account-settings">修改账户类型</button>
+                  </div>
+                  <p class="helper">A1 免费额度按月累计，由账号内相关资源共享，并非每台实例各有一份。AMD Micro 的两台额度独立；启动卷与数据卷共享主区域 200 GB 存储额度。</p>
+                </div>
+              </div>
+
+              <div class="card form-card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">重试策略</div>
+                    <div class="card-sub">仅为临时性错误重试，配置错误会立即停止</div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label" for="interval">重试间隔</label>
+                      <select class="select" id="interval">
+                        <option value="60">60 秒</option>
+                        <option value="300" selected>300 秒（推荐）</option>
+                        <option value="600">600 秒</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="max-attempts">最大尝试次数</label>
+                      <input class="input" id="max-attempts" type="text" value="无限">
+                      <span class="helper">留空则持续重试直到成功</span>
+                    </div>
+                  </div>
+                  <div class="switch-row">
+                    <div class="setting-main">
+                      <div class="setting-title">多可用域轮换</div>
+                      <div class="setting-desc">每次重试切换到下一个可用域，命中概率更高</div>
+                    </div>
+                    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="多可用域轮换" id="rotate-switch"></button>
+                  </div>
+                  <div class="inline-note"><i data-lucide="shield-check"></i><span>鉴权失败、OCID 错误、LimitExceeded 会立即停止并通知。</span></div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <footer class="app-foot">
+            <span>OCI Arm Catcher v0.4.2 · MIT 协议</span>
+            <span>修改后点击「保存配置」生效</span>
+          </footer>

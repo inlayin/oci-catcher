@@ -1,0 +1,154 @@
+<section class="page-head">
+            <div>
+              <h2 class="page-title">实例</h2>
+              <p class="page-desc">已通过 Always Free 额度创建的实例 · 仅显示当前 profile 下的资源</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" type="button" id="inst-refresh"><i data-lucide="refresh-cw"></i>刷新</button>
+              <button class="btn btn-primary" type="button" id="inst-create"><i data-lucide="plus"></i>创建实例</button>
+            </div>
+          </section>
+
+          <section class="grid cols-3" aria-label="实例概况">
+            <div class="kpi">
+              <div class="kpi-label"><i data-lucide="server"></i>运行中实例</div>
+              <div class="kpi-value" id="inst-kpi-running">—</div>
+              <div class="kpi-meta" id="inst-kpi-running-meta">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label"><i data-lucide="cpu"></i>CPU 配额</div>
+              <div class="kpi-value" id="inst-kpi-ocpu">—</div>
+              <div class="kpi-meta" id="inst-kpi-ocpu-meta">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label"><i data-lucide="database"></i>块存储</div>
+              <div class="kpi-value" id="inst-kpi-storage">—</div>
+              <div class="kpi-meta" id="inst-kpi-storage-meta">—</div>
+            </div>
+          </section>
+
+          <section class="grid split-8-4 section-gap instance-layout">
+            <div class="card table-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">实例列表</div>
+                  <div class="card-sub" id="inst-table-sub">正在加载实例…</div>
+                </div>
+                <div class="seg" role="group" aria-label="实例筛选" id="inst-filter">
+                  <button class="is-active" type="button">全部</button>
+                  <button type="button">运行中</button>
+                  <button type="button">已停止</button>
+                </div>
+              </div>
+              <div class="card-body table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="col-name">名称</th>
+                      <th>状态</th>
+                      <th>形状</th>
+                      <th>规格</th>
+                      <th>可用域</th>
+                      <th class="col-ip">公网 IP</th>
+                      <th class="col-time">创建时间</th>
+                      <th class="col-act">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inst-tbody">
+                    <tr class="is-selected">
+                      <td class="col-name"><span class="strong truncate-line">arm-free-1</span></td>
+                      <td><span class="badge badge-success"><span class="badge-dot"></span>Running</span></td>
+                      <td class="cell-mono">A1.Flex</td>
+                      <td class="cell-mono">1 / 6 GB</td>
+                      <td class="cell-mono">AD-1</td>
+                      <td class="cell-mono col-ip">132.145.88.21</td>
+                      <td class="cell-mono col-time">11-28 14:22</td>
+                      <td class="col-act">
+                        <div class="table-actions">
+                          <button class="btn btn-ghost btn-sm" type="button">详情</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-name"><span class="strong truncate-line">arm-free-2</span></td>
+                      <td><span class="badge badge-neutral"><span class="badge-dot"></span>Stopped</span></td>
+                      <td class="cell-mono">A1.Flex</td>
+                      <td class="cell-mono">1 / 6 GB</td>
+                      <td class="cell-mono">AD-2</td>
+                      <td class="cell-mono col-ip">—</td>
+                      <td class="cell-mono col-time">11-21 09:10</td>
+                      <td class="col-act">
+                        <div class="table-actions">
+                          <button class="btn btn-ghost btn-sm" type="button">启动</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card" id="instance-detail" data-selected=""></div>
+          </section>
+
+          <section class="grid split-7-5 section-gap">
+            <div class="card" id="inst-risk-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">空闲回收风险</div>
+                  <div class="card-sub">Oracle 7 天 CPU / 网络 / 内存均低于 20% 可能被回收</div>
+                </div>
+                <span class="badge badge-success"><span class="badge-dot"></span>安全</span>
+              </div>
+              <div class="card-body">
+                <div class="metric-line">
+                  <span class="metric-label">CPU</span>
+                  <div class="progress"><span class="is-success" style="width: 34%"></span></div>
+                  <span class="metric-val">34%</span>
+                </div>
+                <div class="metric-line">
+                  <span class="metric-label">网络</span>
+                  <div class="progress"><span style="width: 12%"></span></div>
+                  <span class="metric-val">12%</span>
+                </div>
+                <div class="metric-line">
+                  <span class="metric-label">内存</span>
+                  <div class="progress"><span style="width: 21%"></span></div>
+                  <span class="metric-val">21%</span>
+                </div>
+                <p class="quota-note">只要任一指标准持续高于 20% 即安全。当前 CPU 与内存达标，网络偏低但不影响判定。</p>
+              </div>
+            </div>
+
+            <div class="card" id="inst-quota-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">免费额度</div>
+                  <div class="card-sub">Always Free · 主区域 ap-chuncheon-1</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="quota-row">
+                  <div class="quota-head"><span>ARM OCPU</span><b>1 / 2</b></div>
+                  <div class="progress"><span style="width: 50%"></span></div>
+                </div>
+                <div class="quota-row">
+                  <div class="quota-head"><span>内存</span><b>6 / 12 GB</b></div>
+                  <div class="progress"><span style="width: 50%"></span></div>
+                </div>
+                <div class="quota-row">
+                  <div class="quota-head"><span>块存储</span><b>50 / 200 GB</b></div>
+                  <div class="progress"><span style="width: 25%"></span></div>
+                </div>
+                <p class="quota-note">剩余 1 OCPU / 6 GB，可再创建一台同规格实例；超出后会触发 <span class="mono">LimitExceeded</span>。查看任务日志了解最近一次尝试。</p>
+              </div>
+              <div class="card-foot">
+                <button class="btn btn-ghost" type="button" id="inst-view-logs"><i data-lucide="scroll-text"></i>查看日志</button>
+              </div>
+            </div>
+          </section>
+
+          <footer class="app-foot">
+            <span>OCI Arm Catcher v0.4.2 · MIT 协议</span>
+            <span>资源数据来自 OCI API · 只读展示</span>
+          </footer>

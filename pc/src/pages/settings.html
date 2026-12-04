@@ -1,0 +1,191 @@
+<section class="page-head">
+            <div>
+              <h2 class="page-title">设置</h2>
+              <p class="page-desc">租户、通知与运行方式 · 所有设置保存在本机</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" type="button" id="set-reset"><i data-lucide="rotate-ccw"></i>恢复默认</button>
+            </div>
+          </section>
+
+          <div class="settings-stack">
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">租户 Profile</div>
+                  <div class="card-sub">多租户切换 · 每个 profile 独立保存参数</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" type="button" id="profile-add"><i data-lucide="plus"></i>添加 Profile</button>
+              </div>
+              <div class="card-body" style="padding: 0;">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Profile</th>
+                        <th>主区域</th>
+                        <th>账户类型</th>
+                        <th>状态</th>
+                        <th style="text-align: right;">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody id="profile-tbody">
+                      <tr class="is-selected">
+                        <td><span class="strong truncate-line">personal-free</span></td>
+                        <td class="cell-mono">ap-chuncheon-1</td>
+                        <td>Always Free</td>
+                        <td><span class="badge badge-success"><span class="badge-dot"></span>当前使用</span></td>
+                        <td>
+                          <div class="table-actions">
+                            <button class="btn btn-ghost btn-sm" type="button">编辑</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><span class="strong truncate-line">work-payg</span></td>
+                        <td class="cell-mono">ap-seoul-1</td>
+                        <td>Pay As You Go</td>
+                        <td><span class="badge badge-neutral">可用</span></td>
+                        <td>
+                          <div class="table-actions">
+                            <button class="btn btn-ghost btn-sm" type="button">切换</button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">通知</div>
+                  <div class="card-sub">抢到实例或任务异常时提醒</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" type="button" id="notify-test"><i data-lucide="bell"></i>发送测试通知</button>
+              </div>
+              <div class="card-body" style="padding-top: 4px; padding-bottom: 4px;">
+                <div class="setting-row">
+                  <div class="setting-main">
+                    <div class="setting-title">桌面通知</div>
+                    <div class="setting-desc">任务结束或捕获实例时发送系统通知</div>
+                  </div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" aria-label="桌面通知" id="notify-desktop"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-main">
+                    <div class="setting-title">声音提示</div>
+                    <div class="setting-desc">通知弹出时播放提示音</div>
+                  </div>
+                  <button class="switch" type="button" role="switch" aria-checked="false" aria-label="声音提示" id="notify-sound"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-main">
+                    <div class="setting-title">抢到实例后通知</div>
+                    <div class="setting-desc">创建成功时附带实例 OCID 与控制台链接</div>
+                  </div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" aria-label="抢到实例后通知" id="notify-success"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-main">
+                    <div class="setting-title">连续失败告警</div>
+                    <div class="setting-desc">连续失败 50 次后提醒检查配置或区域容量</div>
+                  </div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" aria-label="连续失败告警" id="notify-failure"></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">运行</div>
+                  <div class="card-sub">应用启动与后台行为</div>
+                </div>
+              </div>
+              <div class="card-body" style="padding-top: 4px; padding-bottom: 4px;">
+                <div class="setting-row">
+                  <div class="setting-main">
+                    <div class="setting-title">开机自启</div>
+                    <div class="setting-desc">系统登录后自动打开控制台</div>
+                  </div>
+                  <button class="switch" type="button" role="switch" aria-checked="false" aria-label="开机自启" id="auto-start"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-main">
+                    <div class="setting-title">关闭窗口后驻留托盘</div>
+                    <div class="setting-desc">关闭主窗口时任务继续在后台运行</div>
+                  </div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" aria-label="关闭窗口后驻留托盘" id="tray-switch"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-main">
+                    <div class="setting-title">自动检查更新</div>
+                    <div class="setting-desc">每天最多检查一次新版本，关闭后不再联网检查</div>
+                  </div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" aria-label="自动检查更新" id="update-switch"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-main">
+                    <div class="setting-title">界面语言</div>
+                    <div class="setting-desc">影响控制台与通知文案</div>
+                  </div>
+                  <select class="select select-inline" aria-label="界面语言" id="language">
+                    <option>简体中文</option>
+                    <option>English</option>
+                  </select>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-main">
+                    <div class="setting-title">主题</div>
+                    <div class="setting-desc">当前版本固定为深色控制台主题</div>
+                  </div>
+                  <span class="theme-chip"><i data-lucide="moon"></i>深色（固定）</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">关于</div>
+                  <div class="card-sub">本地工具 · 不上传任何数据</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="about-grid">
+                  <div class="about-item"><span>版本</span><span class="mono" id="about-version">v0.4.2</span></div>
+                  <div class="about-item"><span>构建日期</span><span class="mono" id="about-build">—</span></div>
+                  <div class="about-item"><span>协议</span><span>MIT</span></div>
+                  <div class="about-item"><span>仓库</span><span class="mono">deeplabua/oci-arm-catcher</span></div>
+                </div>
+                <div class="about-actions" id="about-actions">
+                  <button class="btn btn-ghost" type="button" id="check-update"><i data-lucide="refresh-cw"></i>检查更新</button>
+                  <button class="btn btn-ghost" type="button" id="open-repo"><i data-lucide="external-link"></i>打开仓库</button>
+                </div>
+                <div class="callout section-gap">
+                  <i data-lucide="info"></i>
+                  <span>本项目不是 Oracle 官方产品，仅使用你自己的 API 密钥调用官方接口。请自行遵守账户条款与免费额度限制。</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card danger-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title danger-head"><i data-lucide="alert-triangle"></i>危险操作</div>
+                  <div class="card-sub">删除后需要重新填写全部配置</div>
+                </div>
+                <button class="btn btn-danger" type="button" id="config-reset"><i data-lucide="trash-2"></i>删除所有本地配置</button>
+              </div>
+            </section>
+
+          </div>
+
+          <footer class="app-foot">
+            <span>OCI Arm Catcher v0.4.2 · MIT 协议</span>
+            <span>配置与日志仅保存在本机应用目录</span>
+          </footer>

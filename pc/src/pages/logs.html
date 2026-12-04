@@ -1,0 +1,60 @@
+<section class="page-head">
+            <div>
+              <h2 class="page-title">日志</h2>
+              <p class="page-desc">任务运行与 OCI API 调用记录 · 本地保留 7 天</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" type="button" id="logs-export"><i data-lucide="download"></i>导出</button>
+              <button class="btn btn-ghost" type="button" id="logs-clear"><i data-lucide="trash-2"></i>清空</button>
+            </div>
+          </section>
+
+          <section class="card log-card">
+            <div class="log-toolbar">
+              <label class="search">
+                <i data-lucide="search"></i>
+                <input type="search" placeholder="搜索消息、OCID 或请求 ID" aria-label="搜索日志" id="logs-search">
+              </label>
+              <div class="seg" role="group" aria-label="日志级别" id="logs-level">
+                <button class="is-active" type="button">全部</button>
+                <button type="button">信息</button>
+                <button type="button">警告</button>
+                <button type="button">错误</button>
+              </div>
+              <select class="select toolbar-select" aria-label="来源" id="logs-source">
+                <option>全部来源</option>
+                <option>抢机任务</option>
+                <option>OCI API</option>
+                <option>通知</option>
+                <option>配置</option>
+              </select>
+              <select class="select toolbar-select" aria-label="时间范围" id="logs-time">
+                <option>最近 1 小时</option>
+                <option>最近 24 小时</option>
+                <option>最近 7 天</option>
+              </select>
+              <span class="log-filter-note" id="logs-note">正在加载…</span>
+            </div>
+
+            <div class="loglist" role="log" aria-label="日志列表">
+              <div class="logrow logrow-head">
+                <span>时间</span><span>级别</span><span>来源</span><span>消息</span><span class="log-dur">耗时</span>
+              </div>
+              <div id="logs-rows"></div>
+
+            <div class="loglist-foot">
+              <div class="live-follow" id="logs-follow"><span class="status-dot"></span><span id="logs-follow-text">实时跟随已开启</span></div>
+              <div class="log-row-actions">
+                <span id="logs-range">显示 0 条</span>
+                <div class="log-pager">
+                  <button class="btn btn-ghost btn-sm" type="button" id="logs-prev" disabled>上一页</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="logs-next">下一页</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="app-foot">
+            <span>OCI Arm Catcher v0.4.2 · MIT 协议</span>
+            <span>日志保存在本地 · 不上传任何数据</span>
+          </footer>

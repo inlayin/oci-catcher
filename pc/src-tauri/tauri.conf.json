@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "OCI Arm Catcher",
+  "version": "0.4.2",
+  "identifier": "tools.deeplab.oci-arm-catcher",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "OCI Arm Catcher",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 1024,
+        "minHeight": 720,
+        "resizable": true,
+        "center": true,
+        "theme": "Dark"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "Oracle Cloud Always Free ARM 实例抢占控制台",
+    "longDescription": "OCI Arm Catcher 桌面控制台：OCI API 凭据配置、ARM 资源发现、A1 实例创建重试、实例管理、日志与空闲风险提示。支持 Windows 和 Linux，本地保存配置与日志。",
+    "linux": {
+      "deb": {
+        "depends": []
+      }
+    }
+  }
+}
