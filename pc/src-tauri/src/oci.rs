@@ -933,24 +933,6 @@ pub fn list_oci_profiles(path: &str) -> Result<Vec<OciProfileSummary>, String> {
 }
 
 /// A tiny helper so tests and the update checker can share HTTP plumbing.
-pub fn http_get_json(url: &str) -> Result<serde_json::Value, String> {
-    let agent = ureq::Agent::config_builder()
-        .timeout_global(Some(std::time::Duration::from_secs(15)))
-        .build()
-        .new_agent();
-    let mut response = agent
-        .get(url)
-        .header("User-Agent", USER_AGENT)
-        .header("Accept", "application/json")
-        .call()
-        .map_err(|e| format!("请求失败：{e}"))?;
-    response
-        .body_mut()
-        .read_json::<serde_json::Value>()
-        .map_err(|e| format!("解析响应失败：{e}"))
-}
-
-
 #[cfg(test)]
 mod quota_tests {
     use super::*;

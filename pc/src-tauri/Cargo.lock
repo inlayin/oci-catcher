@@ -2801,7 +2801,7 @@ dependencies = [
 
 [[package]]
 name = "oci-arm-catcher-pc"
-version = "0.4.2"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "dirs 6.0.0",
@@ -2809,6 +2809,7 @@ dependencies = [
  "oci-request-signer",
  "rand 0.8.8",
  "rsa",
+ "semver",
  "serde",
  "serde_json",
  "ssh-key",

@@ -109,12 +109,12 @@ OCI Catcher is a local-first Oracle Cloud ARM instance launcher built with **Tau
 
 | 系统 | 文件名示例 | 使用方式 |
 | --- | --- | --- |
-| Windows x64 | `OCI-Arm-Catcher_0.4.2_windows-x64-setup.exe` | NSIS 安装向导，适合常规安装 |
-| Windows x64 | `OCI-Arm-Catcher_0.4.2_windows-x64-setup.msi` | MSI 安装包，适合需要 MSI 的环境 |
-| Windows x64 | `OCI-Arm-Catcher_0.4.2_windows-x64-portable.zip` | 解压后运行 `OCI-Arm-Catcher.exe`，无需安装本应用 |
-| Debian / Ubuntu x64 | `OCI-Arm-Catcher_0.4.2_linux-x64.deb` | 使用 APT / 图形化包管理器安装 |
-| Fedora 等 RPM 系统 x64 | `OCI-Arm-Catcher_0.4.2_linux-x64.rpm` | 使用 DNF / 图形化包管理器安装，需满足发行版依赖 |
-| Linux x64 | `OCI-Arm-Catcher_0.4.2_linux-x64.AppImage` | 赋予执行权限后运行；不是任意发行版都兼容 |
+| Windows x64 | `OCI-Arm-Catcher_1.0.0_windows-x64-setup.exe` | NSIS 安装向导，适合常规安装 |
+| Windows x64 | `OCI-Arm-Catcher_1.0.0_windows-x64-setup.msi` | MSI 安装包，适合需要 MSI 的环境 |
+| Windows x64 | `OCI-Arm-Catcher_1.0.0_windows-x64-portable.zip` | 解压后运行 `OCI-Arm-Catcher.exe`，无需安装本应用 |
+| Debian / Ubuntu x64 | `OCI-Arm-Catcher_1.0.0_linux-x64.deb` | 使用 APT / 图形化包管理器安装 |
+| Fedora 等 RPM 系统 x64 | `OCI-Arm-Catcher_1.0.0_linux-x64.rpm` | 使用 DNF / 图形化包管理器安装，需满足发行版依赖 |
+| Linux x64 | `OCI-Arm-Catcher_1.0.0_linux-x64.AppImage` | 赋予执行权限后运行；不是任意发行版都兼容 |
 
 文件中的版本号以实际 Release 为准。当前流水线不提供桌面 ARM64 或 macOS 安装包；这与软件创建 ARM 云服务器的能力无关。
 
@@ -136,26 +136,26 @@ OCI Catcher is a local-first Oracle Cloud ARM instance launcher built with **Tau
 Ubuntu / Debian 安装示例，请把文件名替换为实际下载版本：
 
 ```bash
-sudo apt install ./OCI-Arm-Catcher_0.4.2_linux-x64.deb
+sudo apt install ./OCI-Arm-Catcher_1.0.0_linux-x64.deb
 ```
 
 RPM 系统示例：
 
 ```bash
-sudo dnf install ./OCI-Arm-Catcher_0.4.2_linux-x64.rpm
+sudo dnf install ./OCI-Arm-Catcher_1.0.0_linux-x64.rpm
 ```
 
 AppImage 示例：
 
 ```bash
-chmod +x OCI-Arm-Catcher_0.4.2_linux-x64.AppImage
-./OCI-Arm-Catcher_0.4.2_linux-x64.AppImage
+chmod +x OCI-Arm-Catcher_1.0.0_linux-x64.AppImage
+./OCI-Arm-Catcher_1.0.0_linux-x64.AppImage
 ```
 
 Linux CI 使用 Ubuntu 22.04 构建，以兼顾较老系统的兼容性；运行环境需要图形桌面及适用的 WebKitGTK 4.1 等依赖。AppImage 也依赖宿主内核、glibc、图形环境和部分系统库，不能视为通用静态二进制。若系统缺少 FUSE，可尝试该格式支持的解压运行方式：
 
 ```bash
-./OCI-Arm-Catcher_0.4.2_linux-x64.AppImage --appimage-extract-and-run
+./OCI-Arm-Catcher_1.0.0_linux-x64.AppImage --appimage-extract-and-run
 ```
 
 托盘是否显示取决于桌面环境的 AppIndicator 支持。不要把桌面客户端直接当作无图形环境的 Linux 服务运行。
@@ -173,13 +173,13 @@ sha256sum -c SHA256SUMS.txt
 如果只下载一个文件，可以计算该文件摘要，与清单中的对应行比较：
 
 ```bash
-sha256sum OCI-Arm-Catcher_0.4.2_linux-x64.deb
+sha256sum OCI-Arm-Catcher_1.0.0_linux-x64.deb
 ```
 
 Windows PowerShell：
 
 ```powershell
-Get-FileHash .\OCI-Arm-Catcher_0.4.2_windows-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\OCI-Arm-Catcher_1.0.0_windows-x64-portable.zip -Algorithm SHA256
 ```
 
 ## 首次配置与快速开始
@@ -343,7 +343,9 @@ Windows 的 `key_file` 可以填写对应的本机完整路径，例如 `C:/User
 
 ### 应用会自动更新并覆盖安装吗？
 
-当前提供 GitHub Release 版本检查和下载入口，不包含 Tauri 自动下载、签名验证后替换安装的完整 updater 流程。请从本仓库 Releases 手动下载新版。
+支持「设置 → 关于 → 检查更新」，也可开启自动检查：启动后及运行期间每 24 小时最多自动请求一次（含失败尝试），发现新正式版本时提示。检查记录保存在本机，手动检查可随时重试；关闭开关后不再发起自动检查，已发出的请求可能仍会完成。仓库尚无正式 Release 时会明确提示，不会误报“已是最新版本”。
+
+更新界面显示当前 / 最新版本、检查时间和发布说明，并打开对应 Release 下载页。仅检查 GitHub 发布信息，不发送 OCI 凭据；不包含自动下载、签名验证和替换安装，请手动下载并安装新版。
 
 ## 源码开发与本地构建
 

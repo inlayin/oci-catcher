@@ -438,62 +438,7 @@ pub fn send_test_notification(app: AppHandle) -> Result<(), String> {
 #[tauri::command]
 pub async fn check_update(state: State<'_, AppState>) -> Result<UpdateInfo, String> {
     let current = state.info.version.clone();
-    let result = blocking(move || {
-        let value = oci::http_get_json(
-            "https://api.github.com/repos/inlayin/oci-catcher/releases/latest",
-        )?;
-        let latest = value
-            .get("tag_name")
-            .and_then(|v| v.as_str())
-            .map(|s| s.trim_start_matches('v').to_string());
-        let url = value
-            .get("html_url")
-            .and_then(|v| v.as_str())
-            .map(|s| s.to_string());
-        let notes = value
-            .get("body")
-            .and_then(|v| v.as_str())
-            .map(|s| s.chars().take(600).collect::<String>());
-        Ok((latest, url, notes))
-    })
-    .await?;
-    let (latest, url, notes) = result;
-    let update_available = latest
-        .as_deref()
-        .map(|l| version_gt(l, &current))
-        .unwrap_or(false);
-    Ok(UpdateInfo {
-        current_version: current,
-        latest_version: latest,
-        update_available,
-        url,
-        notes,
-        checked_at: chrono::Utc::now().to_rfc3339(),
-    })
-}
-
-fn version_gt(a: &str, b: &str) -> bool {
-    let parse = |s: &str| -> Vec<u64> {
-        s.trim_start_matches('v')
-            .split('.')
-            .map(|p| {
-                p.chars()
-                    .take_while(|c| c.is_ascii_digit())
-                    .collect::<String>()
-                    .parse()
-                    .unwrap_or(0)
-            })
-            .collect()
-    };
-    let (a, b) = (parse(a), parse(b));
-    for i in 0..a.len().max(b.len()) {
-        let x = a.get(i).copied().unwrap_or(0);
-        let y = b.get(i).copied().unwrap_or(0);
-        if x != y {
-            return x > y;
-        }
-    }
-    false
+    blocking(move || crate::updates::check(&current)).await
 }
 
 #[tauri::command]

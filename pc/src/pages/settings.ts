@@ -1,3 +1,4 @@
+import { checkForUpdates, latestUpdate, updateBusy, updateError, UPDATE_EVENT, RELEASES_URL, maybeCheckForUpdates } from "../updates";
 import tpl from "./settings.html?raw";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { disable, enable, isEnabled } from "@tauri-apps/plugin-autostart";
@@ -42,6 +43,7 @@ function setSwitch(el: Element | null, value: boolean) {
 async function persistSettings(root: HTMLElement, next: Settings, message?: string) {
   try {
     state.settings = await api.saveSettings(next);
+    void maybeCheckForUpdates();
     if (message) toast(message, "success");
   } catch (error) {
     toast(String(error), "error");
@@ -149,43 +151,39 @@ function profileDialog(root: HTMLElement, profile?: ProfileConfig) {
   });
 }
 
-async function checkUpdate(root: HTMLElement) {
+function renderUpdate(root: HTMLElement) {
+  if (!root.isConnected) return;
   const button = q<HTMLButtonElement>(root, "#check-update");
   if (button) {
-    button.disabled = true;
-    button.innerHTML = '<span class="inline-spinner"></span>检查中…';
+    button.disabled = updateBusy();
+    button.innerHTML = updateBusy() ? '<span class="inline-spinner"></span>检查中…' : '<i data-lucide="refresh-cw"></i>检查更新';
   }
-  try {
-    const info = await api.checkUpdate();
-    let result = q(root, "#update-result");
-    if (!result) {
-      result = document.createElement("div");
-      result.id = "update-result";
-      result.className = "about-update";
-      q(root, "#about-actions")?.after(result);
-    }
-    if (info.updateAvailable && info.latestVersion) {
-      result.className = "about-update is-warn";
-      result.innerHTML = `发现新版本 <b>v${escapeHtml(info.latestVersion)}</b> · <a href="#" data-action="open-repo">前往下载</a>`;
-    } else {
-      result.className = "about-update is-good";
-      result.textContent = `已是最新版本（v${info.currentVersion}）`;
-    }
-    toast(info.updateAvailable ? "发现新版本" : "已是最新版本", "success");
-  } catch (error) {
-    const result = q(root, "#update-result");
-    if (result) {
-      result.className = "about-update is-error";
-      result.textContent = `检查更新失败：${String(error)}`;
-    }
-    toast(String(error), "error");
-  } finally {
-    if (button) {
-      button.disabled = false;
-      button.innerHTML = '<i data-lucide="refresh-cw"></i>检查更新';
-      refreshIcons();
-    }
+  let result = q(root, "#update-result");
+  if (!result) {
+    result = document.createElement("div"); result.id = "update-result"; result.className = "about-update";
+    result.setAttribute("role", "status"); q(root, "#about-actions")?.after(result);
   }
+  const info = latestUpdate;
+  if (updateBusy()) { result.textContent = "正在连接 GitHub 检查正式版本…"; }
+  else if (updateError) {
+    result.className = "about-update is-error";
+    result.textContent = `检查更新失败：${updateError}。可重试或直接打开 Releases。`;
+  } else if (info) {
+    result.className = `about-update ${info.updateAvailable ? "is-warn" : "is-good"}`;
+    const message = !info.latestVersion ? "仓库暂未发布正式版本" : info.updateAvailable
+      ? `发现新版本 v${info.latestVersion}（当前 v${info.currentVersion}）`
+      : `当前 v${info.currentVersion}，最新正式版 v${info.latestVersion}，无需更新`;
+    result.innerHTML = `<div>${escapeHtml(message)} · <a href="#" data-action="open-release">查看发布与下载</a></div>
+      <div class="helper">上次成功检查：${escapeHtml(new Date(info.checkedAt).toLocaleString())}。下载后请手动安装。</div>
+      ${info.notes ? `<details><summary>更新说明</summary><div style="white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(info.notes)}</div></details>` : ""}`;
+  } else { result.textContent = "尚未检查新版本。可手动检查，或直接打开 Releases 下载。"; }
+  refreshIcons();
+}
+
+async function checkUpdate(root: HTMLElement) {
+  try { await checkForUpdates(); }
+  catch (error) { if (root.isConnected) toast(String(error), "error"); }
+  renderUpdate(root);
 }
 
 export async function mount(root: HTMLElement): Promise<() => void> {
@@ -273,9 +271,15 @@ export async function mount(root: HTMLElement): Promise<() => void> {
       await checkUpdate(root);
       return;
     }
+    if (actionEl?.dataset.action === "open-release") {
+      event.preventDefault();
+      try { await openUrl(latestUpdate?.url?.startsWith(RELEASES_URL + "/tag/") ? latestUpdate.url : RELEASES_URL); }
+      catch (error) { toast(String(error), "error"); }
+      return;
+    }
     if (target.closest("#open-repo") || ((actionEl?.dataset.action === "open-repo") && actionEl)) {
       try {
-        await openUrl("https://github.com/deeplabua/oci-arm-catcher");
+        await openUrl("https://github.com/inlayin/oci-catcher");
       } catch (error) {
         toast(String(error), "error");
       }
@@ -376,11 +380,15 @@ export async function mount(root: HTMLElement): Promise<() => void> {
     }
   };
 
+  const onUpdate = () => renderUpdate(root);
+  window.addEventListener(UPDATE_EVENT, onUpdate);
+  renderUpdate(root);
   root.addEventListener("click", onClick);
   root.addEventListener("change", onChange);
   refreshIcons();
 
   return () => {
+    window.removeEventListener(UPDATE_EVENT, onUpdate);
     root.removeEventListener("click", onClick);
     root.removeEventListener("change", onChange);
   };

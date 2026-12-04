@@ -1,3 +1,4 @@
+import { startUpdateChecks } from "./updates";
 import { api } from "./api";
 import { listen } from "@tauri-apps/api/event";
 import type { InstanceInfo, LogEntry, TaskError, TaskRuntime } from "./types";
@@ -116,6 +117,8 @@ async function boot(): Promise<void> {
       sidebar.style.display = running ? "" : "none";
     }
   }, 1000);
+
+  startUpdateChecks();
 
   // Connection state loads in the background; pages fetch their own resources.
   if (state.config?.ociConfigPath) {

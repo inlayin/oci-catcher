@@ -6,6 +6,7 @@ mod ssh;
 mod store;
 mod task;
 mod types;
+mod updates;
 
 use std::sync::{Arc, Mutex};
 
