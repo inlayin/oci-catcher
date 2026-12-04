@@ -4,11 +4,11 @@
 [![GitHub Release](https://img.shields.io/github/v/release/inlayin/oci-catcher)](https://github.com/inlayin/oci-catcher/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8D8)](https://v2.tauri.app/)
-[![Platform](https://img.shields.io/badge/Desktop-Windows%20%7C%20Linux-5865F2)](#下载与安装)
+[![Platform](https://img.shields.io/badge/Desktop-Windows%20%7C%20Linux%20%7C%20macOS-5865F2)](#下载与安装)
 
-**OCI Catcher（OCI Arm Catcher）是一个面向 Oracle Cloud Infrastructure 的 Windows / Linux 桌面工具，帮助用户配置甲骨文云 API 凭据、自动发现 ARM 资源，并在 Ampere A1 容量不足时持续重试创建实例。** 项目支持 `VM.Standard.A1.Flex`、多可用域轮换、实例管理、日志查询、Always Free / PAYG 参考额度展示，以及 Windows 免安装 ZIP。
+**OCI Catcher（OCI Arm Catcher）是一个面向 Oracle Cloud Infrastructure 的 Windows / Linux / macOS 桌面工具，帮助用户配置甲骨文云 API 凭据、自动发现 ARM 资源，并在 Ampere A1 容量不足时持续重试创建实例。** 项目支持 `VM.Standard.A1.Flex`、多可用域轮换、实例管理、日志查询、Always Free / PAYG 参考额度展示，以及 Windows 免安装 ZIP。
 
-OCI Catcher is a local-first Oracle Cloud ARM instance launcher built with **Tauri 2, Rust and TypeScript**. It retries OCI Ampere A1 instance creation when capacity is unavailable, with a graphical setup wizard, availability-domain rotation, instance controls and readable logs. Desktop packages are available for **Windows x64 and Linux x64**; the cloud instances it creates use the ARM architecture.
+OCI Catcher is a local-first Oracle Cloud ARM instance launcher built with **Tauri 2, Rust and TypeScript**. It retries OCI Ampere A1 instance creation when capacity is unavailable, with a graphical setup wizard, availability-domain rotation, instance controls and readable logs. The build workflow produces packages for **Windows x64, Linux x64, macOS Intel x64 and Apple Silicon ARM64**; the cloud instances it creates use the ARM architecture.
 
 [下载安装包](https://github.com/inlayin/oci-catcher/releases/latest) · [首次配置](#首次配置与快速开始) · [常见问题](#常见问题-faq) · [构建与发布](#github-actions-构建与发布) · [提交问题](https://github.com/inlayin/oci-catcher/issues)
 
@@ -109,14 +109,16 @@ OCI Catcher is a local-first Oracle Cloud ARM instance launcher built with **Tau
 
 | 系统 | 文件名示例 | 使用方式 |
 | --- | --- | --- |
-| Windows x64 | `OCI-Arm-Catcher_1.0.0_windows-x64-setup.exe` | NSIS 安装向导，适合常规安装 |
-| Windows x64 | `OCI-Arm-Catcher_1.0.0_windows-x64-setup.msi` | MSI 安装包，适合需要 MSI 的环境 |
-| Windows x64 | `OCI-Arm-Catcher_1.0.0_windows-x64-portable.zip` | 解压后运行 `OCI-Arm-Catcher.exe`，无需安装本应用 |
-| Debian / Ubuntu x64 | `OCI-Arm-Catcher_1.0.0_linux-x64.deb` | 使用 APT / 图形化包管理器安装 |
-| Fedora 等 RPM 系统 x64 | `OCI-Arm-Catcher_1.0.0_linux-x64.rpm` | 使用 DNF / 图形化包管理器安装，需满足发行版依赖 |
-| Linux x64 | `OCI-Arm-Catcher_1.0.0_linux-x64.AppImage` | 赋予执行权限后运行；不是任意发行版都兼容 |
+| Windows x64 | `OCI-Arm-Catcher_1.0.1_windows-x64-setup.exe` | NSIS 安装向导，适合常规安装 |
+| Windows x64 | `OCI-Arm-Catcher_1.0.1_windows-x64-setup.msi` | MSI 安装包，适合需要 MSI 的环境 |
+| Windows x64 | `OCI-Arm-Catcher_1.0.1_windows-x64-portable.zip` | 解压后运行 `OCI-Arm-Catcher.exe`，无需安装本应用 |
+| Debian / Ubuntu x64 | `OCI-Arm-Catcher_1.0.1_linux-x64.deb` | 使用 APT / 图形化包管理器安装 |
+| Fedora 等 RPM 系统 x64 | `OCI-Arm-Catcher_1.0.1_linux-x64.rpm` | 使用 DNF / 图形化包管理器安装，需满足发行版依赖 |
+| Linux x64 | `OCI-Arm-Catcher_1.0.1_linux-x64.AppImage` | 赋予执行权限后运行；不是任意发行版都兼容 |
+| macOS Intel | `OCI-Arm-Catcher_1.0.1_macos-x64.dmg` | 打开磁盘映像，将应用拖入 Applications |
+| macOS Apple Silicon | `OCI-Arm-Catcher_1.0.1_macos-arm64.dmg` | M 系列芯片使用 ARM64 原生版本 |
 
-文件中的版本号以实际 Release 为准。当前流水线不提供桌面 ARM64 或 macOS 安装包；这与软件创建 ARM 云服务器的能力无关。
+文件中的版本号以实际 Release 为准。流水线提供 Windows / Linux x64 和 macOS Intel / Apple Silicon 两种架构；暂未提供 Windows / Linux ARM64 包。新增格式须在包含相关构建改动的提交上运行流水线后才会出现在下载页。
 
 ### Windows 安装与免安装版
 
@@ -131,31 +133,44 @@ OCI Catcher is a local-first Oracle Cloud ARM instance launcher built with **Tau
 
 “免安装”是指无需安装本应用，不表示无需运行时，也不表示所有配置都保存在解压目录。账户配置和日志仍位于当前用户的数据目录。默认流水线没有配置 Windows 代码签名，系统可能显示未知发布者提示；请核对下载来源和校验值。
 
+### macOS 安装（Intel / Apple Silicon）
+
+最低系统版本配置为 **macOS 11.0**；这是构建目标下限，实际兼容性仍需在目标系统上测试。在「关于本机」查看芯片：Intel 下载 `macos-x64.dmg`，Apple M 系列下载 `macos-arm64.dmg`，无需 Rosetta 转译。
+
+1. 从本仓库 Releases 下载对应架构的 DMG，并核对 SHA-256。
+2. 打开 DMG，将 **OCI Arm Catcher.app** 拖到 **Applications（应用程序）**。
+3. 从应用程序文件夹启动，再配置 OCI Profile 和 SSH 公钥路径，例如 `/Users/yourname/.ssh/id_ed25519.pub`。
+4. 启用关闭窗口后驻留时，可通过菜单栏图标的「显示主窗口」或点击 Dock 图标恢复；完整退出请选择菜单栏的「退出」。开机启动使用当前用户的 LaunchAgent，应先将应用安装到固定位置再开启。
+
+默认 CI 使用 **ad-hoc 临时签名**，没有 Developer ID 证书或 Apple 公证，不代表已获 Apple 信任。首次打开可能被 Gatekeeper 拦截；确认来源及校验值后，可按系统的「隐私与安全性 → 仍要打开」流程处理，不建议关闭系统安全保护。企业或正式可信分发需配置 Apple Developer ID 签名与公证，参见 [Tauri macOS 签名说明](https://v2.tauri.app/distribute/sign/macos/)。
+
+当前开发环境为 Linux，尚未进行真实 Mac 安装与运行验证；CI 会在原生 Intel / ARM64 macOS runner 上构建、运行 Rust 测试并校验应用签名和二进制架构。DMG 构建成功不等同于所有 macOS 版本均已通过兼容性测试。
+
 ### Linux 安装
 
 Ubuntu / Debian 安装示例，请把文件名替换为实际下载版本：
 
 ```bash
-sudo apt install ./OCI-Arm-Catcher_1.0.0_linux-x64.deb
+sudo apt install ./OCI-Arm-Catcher_1.0.1_linux-x64.deb
 ```
 
 RPM 系统示例：
 
 ```bash
-sudo dnf install ./OCI-Arm-Catcher_1.0.0_linux-x64.rpm
+sudo dnf install ./OCI-Arm-Catcher_1.0.1_linux-x64.rpm
 ```
 
 AppImage 示例：
 
 ```bash
-chmod +x OCI-Arm-Catcher_1.0.0_linux-x64.AppImage
-./OCI-Arm-Catcher_1.0.0_linux-x64.AppImage
+chmod +x OCI-Arm-Catcher_1.0.1_linux-x64.AppImage
+./OCI-Arm-Catcher_1.0.1_linux-x64.AppImage
 ```
 
 Linux CI 使用 Ubuntu 22.04 构建，以兼顾较老系统的兼容性；运行环境需要图形桌面及适用的 WebKitGTK 4.1 等依赖。AppImage 也依赖宿主内核、glibc、图形环境和部分系统库，不能视为通用静态二进制。若系统缺少 FUSE，可尝试该格式支持的解压运行方式：
 
 ```bash
-./OCI-Arm-Catcher_1.0.0_linux-x64.AppImage --appimage-extract-and-run
+./OCI-Arm-Catcher_1.0.1_linux-x64.AppImage --appimage-extract-and-run
 ```
 
 托盘是否显示取决于桌面环境的 AppIndicator 支持。不要把桌面客户端直接当作无图形环境的 Linux 服务运行。
@@ -173,13 +188,13 @@ sha256sum -c SHA256SUMS.txt
 如果只下载一个文件，可以计算该文件摘要，与清单中的对应行比较：
 
 ```bash
-sha256sum OCI-Arm-Catcher_1.0.0_linux-x64.deb
+sha256sum OCI-Arm-Catcher_1.0.1_linux-x64.deb
 ```
 
 Windows PowerShell：
 
 ```powershell
-Get-FileHash .\OCI-Arm-Catcher_1.0.0_windows-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\OCI-Arm-Catcher_1.0.1_windows-x64-portable.zip -Algorithm SHA256
 ```
 
 ## 首次配置与快速开始
@@ -280,7 +295,7 @@ OCI API 签名使用 RSA 密钥；登录云主机的 SSH 密钥是另一套用�
 - **下载公钥**：导出实例创建元数据中的 SSH 公钥，不依赖本机是否保留私钥。
 - **下载私钥**：仅在当前配置、已保存 Profile 或任务配置指向的本机 SSH 公钥旁，找到去掉 `.pub` 后缀的私钥，并验证其与实例公钥匹配时可用。支持 OpenSSH 私钥和未加密 RSA PEM 私钥；加密 OpenSSH 密钥按原样导出，登录仍需原口令。
 - **找不到私钥**：按钮禁用并显示原因。OCI 不保存可下载的实例 SSH 私钥，本功能无法恢复已丢失的密钥，也不会生成一把新密钥冒充实例密钥。
-- **保存文件**：通过系统保存对话框选择位置。私钥由后端直接写入文件，不把私钥正文传到界面或日志；Linux 下导出的私钥权限为 `0600`。拒绝覆盖已配置的原始密钥文件。
+- **保存文件**：通过系统保存对话框选择位置。私钥由后端直接写入文件，不把私钥正文传到界面或日志；Linux / macOS 下导出的私钥权限为 `0600`。拒绝覆盖已配置的原始密钥文件。
 
 密钥匹配依据是创建时的公钥，实例内 `authorized_keys` 后续可能已被修改。私钥文件用于登录服务器，请保存在可信位置，不要提交到 Git 或分享给他人。
 
@@ -339,7 +354,7 @@ Windows 的 `key_file` 可以填写对应的本机完整路径，例如 `C:/User
 
 ### 有 macOS、桌面 ARM64 或无人值守服务器版本吗？
 
-本仓库当前 CI 仅构建 Windows / Linux x64 桌面包。无图形环境、命令行或其他平台需求，可以参考下方列出的上游 CLI 项目；它不是本仓库安装包的替代下载入口。
+CI 支持 macOS Intel x64 和 Apple Silicon ARM64 原生 DMG，以及 Windows / Linux x64 桌面包。Windows / Linux ARM64 与无图形服务器版本尚未提供。命令行需求可参考下方列出的上游 CLI 项目；它不是本仓库安装包的替代下载入口。
 
 ### 应用会自动更新并覆盖安装吗？
 
@@ -356,6 +371,7 @@ Windows 的 `key_file` 可以填写对应的本机完整路径，例如 `C:/User
 - Python 3.11+ 用于仓库自带的打包脚本测试；CI 固定使用 Python 3.12。
 - Windows：MSVC C++ Build Tools、Windows SDK 和 WebView2。
 - Linux：图形开发库与 Tauri 2 的 WebKitGTK 4.1 依赖。
+- macOS：Xcode Command Line Tools（`xcode-select --install`）、Rust 和 Node.js；DMG 必须在 Mac 上打包。
 
 详见 [Tauri 官方环境准备](https://v2.tauri.app/start/prerequisites/)。
 
@@ -412,15 +428,24 @@ npm ci
 APPIMAGE_EXTRACT_AND_RUN=1 npm run tauri -- build --ci --bundles deb,rpm,appimage -- --locked
 ```
 
+macOS，在 `pc` 目录（按当前 Mac 架构原生构建）：
+
+```bash
+npm ci
+APPLE_SIGNING_IDENTITY=- npm run tauri -- build --ci --bundles dmg -- --locked
+```
+
 Tauri 默认输出到 `pc/src-tauri/target/release/bundle/`。从仓库根目录运行下面的脚本，可按发布规范收集产物；Windows 还会生成包含程序和说明文件的免安装 ZIP：
 
 ```bash
-# Windows 使用 python，Linux 使用 python3；按当前构建平台二选一。
+# 按当前构建平台选择一条命令。
 python .github/scripts/release.py package --platform windows
 python3 .github/scripts/release.py package --platform linux
+python3 .github/scripts/release.py package --platform macos --arch arm64
+# Intel Mac 使用 --arch x64
 ```
 
-结果写入 `release-artifacts/`。脚本要求输出目录为空，避免把上次构建的包混入新发布。使用自定义 Cargo 输出目录时，通过 `--target-dir` 指向包含主程序和 `bundle` 的 release 目录；可用 `--output-dir` 指定新收集目录。
+结果写入 `release-artifacts/`。脚本要求输出目录为空，避免把上次构建的包混入新发布。CI 为每个平台显式传入 Rust target，产物位于 `pc/src-tauri/target/<target>/release/bundle/`，并按架构分别收集。使用自定义 Cargo 输出目录时，通过 `--target-dir` 指向包含主程序和 `bundle` 的 release 目录；可用 `--output-dir` 指定新收集目录。
 
 ## GitHub Actions 构建与发布
 
@@ -430,7 +455,7 @@ python3 .github/scripts/release.py package --platform linux
 
 | 事件 | 行为 | 是否发布 Release |
 | --- | --- | --- |
-| 向分支推送提交 | 检查版本与打包脚本，Windows / Linux 矩阵测试、构建并保存产物 | 否 |
+| 向分支推送提交 | 检查版本与打包脚本，Windows / Linux x64、macOS Intel / ARM64 矩阵测试、构建并保存产物 | 否 |
 | Pull Request | 同上，不提供发布写入权限或 OCI 凭据 | 否 |
 | 推送 `v*` 标签 | 先验证标签与应用版本一致，全部构建成功后上传并发布 | 是 |
 | 手动 Run workflow，`publish=false` | 构建产物供下载验证 | 否 |
@@ -493,12 +518,12 @@ git push origin v0.4.3
 
 ### 发布过程与重跑
 
-- Windows / Linux 分别构建，任何平台失败都不会执行最终发布。
-- 打包脚本检查每种必需格式恰好有一个非空文件，缺少 MSI、ZIP 或任一 Linux 格式都会失败，而不是悄悄发布半套产物。
+- Windows / Linux / macOS 分别构建，任何平台失败都不会执行最终发布。
+- 打包脚本检查每种必需格式恰好有一个非空文件，缺少 MSI、ZIP、任一 Linux 格式或任一 Mac 架构的 DMG都会失败，而不是悄悄发布半套产物。
 - 发行文件先上传到草稿；全部上传成功后，才将 Release 设为正式发布或 Prerelease。
 - 上传失败时可以重跑工作流补全草稿；已经正式发布的同版本会拒绝覆盖，修复应发布新版本。
 - 手动发布时，如果同名标签已经指向其他提交，会在构建前失败，防止标签与安装包代码不一致。
-- 本地工作区无法替代 Windows / GitHub 托管 runner 的实际验证。首次推送后，请检查 Actions 日志，并在干净的 Windows / Linux 环境安装测试。
+- 本地工作区无法替代 Windows / GitHub 托管 runner 的实际验证。首次推送后，请检查 Actions 日志，并在干净的 Windows / Linux / macOS 环境安装测试。
 
 ## 项目结构
 
@@ -530,7 +555,7 @@ oci-catcher/
 
 主要技术包括：
 
-- [Tauri 2](https://v2.tauri.app/)：Windows / Linux 桌面窗口、IPC 和原生集成。
+- [Tauri 2](https://v2.tauri.app/)：Windows / Linux / macOS 桌面窗口、IPC 和原生集成。
 - [Rust](https://www.rust-lang.org/)：OCI 请求、任务循环、本地配置、日志与密钥处理。
 - [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vite.dev/)：界面和前端构建。
 - [oci-request-signer](https://crates.io/crates/oci-request-signer)：OCI 请求签名及 HTTP 客户端。
@@ -549,8 +574,8 @@ oci-catcher/
 
 维护仓库时还可完成以下配置：
 
-- 将仓库设为公开，并在 GitHub About 填写准确描述，例如：`Oracle Cloud ARM / Ampere A1 instance launcher desktop app for Windows and Linux, built with Tauri and Rust.`
-- 设置相关 Topics：`oracle-cloud`、`oci`、`ampere-a1`、`arm`、`free-tier`、`tauri`、`rust`、`windows`、`linux`、`desktop-app`。
+- 将仓库设为公开，并在 GitHub About 填写准确描述，例如：`Oracle Cloud ARM / Ampere A1 instance launcher desktop app for Windows, Linux and macOS, built with Tauri and Rust.`
+- 设置相关 Topics：`oracle-cloud`、`oci`、`ampere-a1`、`arm`、`free-tier`、`tauri`、`rust`、`windows`、`linux`、`macos`、`desktop-app`。
 - 发布有明确版本号、变更说明和安装包的 Releases，保持文档链接可访问。
 - 保持界面预览随功能更新，并补充不含敏感信息的安装演示和有内容的使用案例。
 - 若将来建立独立文档站，再为该站配置页面标题、description、canonical、站点地图和搜索引擎站长工具。GitHub README 不支持通过塞入 HTML meta 标签替代这些站点配置。

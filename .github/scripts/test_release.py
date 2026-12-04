@@ -83,6 +83,22 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(len(combined.read_text().splitlines()), 3)
         self.assertNotIn("SHA256SUMS-linux", combined.read_text())
 
+    def test_macos_collects_dmg_for_both_architectures_without_name_collisions(self):
+        self.bundle("dmg", "OCI Arm Catcher.dmg")
+        for arch in ["x64", "arm64"]:
+            output = self.output / arch
+            release.package_artifacts(self.root, self.target, output, "macos", arch)
+            self.assertTrue((output / f"OCI-Arm-Catcher_1.2.3_macos-{arch}.dmg").exists())
+            self.verify_manifest(output / f"SHA256SUMS-macos-{arch}.txt")
+
+    def test_macos_requires_a_dmg_and_rejects_unknown_architectures(self):
+        with self.assertRaises(ValueError):
+            release.package_artifacts(self.root, self.target, self.output, "macos", "arm64")
+        with self.assertRaises(ValueError):
+            release.package_artifacts(self.root, self.target, self.output, "macos", "universal")
+        with self.assertRaises(ValueError):
+            release.package_artifacts(self.root, self.target, self.output, "linux", "arm64")
+
     def test_existing_output_is_not_silently_overwritten(self):
         self.output.mkdir()
         (self.output / "keep.txt").write_text("keep")

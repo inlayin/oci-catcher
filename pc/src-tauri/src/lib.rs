@@ -37,7 +37,7 @@ fn build_tray(app: &tauri::AppHandle) -> tauri::Result<()> {
     let mut builder = TrayIconBuilder::with_id("main")
         .tooltip("OCI Arm Catcher")
         .menu(&menu)
-        .show_menu_on_left_click(false)
+        .show_menu_on_left_click(cfg!(target_os = "macos"))
         .on_menu_event(|app, event| match event.id.as_ref() {
             "show" => show_main_window(app),
             "quit" => app.exit(0),
@@ -162,6 +162,12 @@ pub fn run() {
             setup::init_oci_profile,
             setup::generate_ssh_key,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running OCI Arm Catcher");
+        .build(tauri::generate_context!())
+        .expect("error while building OCI Arm Catcher")
+        .run(|_app, _event| {
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Reopen { .. } = _event {
+                show_main_window(_app);
+            }
+        });
 }

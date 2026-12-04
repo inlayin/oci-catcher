@@ -66,12 +66,16 @@ def unique_bundle(target: Path, folder: str, pattern: str) -> Path:
     return matches[0]
 
 
-def package_artifacts(root: Path, target: Path, output: Path, platform: str) -> list[Path]:
+def package_artifacts(root: Path, target: Path, output: Path, platform: str, arch: str = "x64") -> list[Path]:
+    if platform not in {"windows", "linux", "macos"} or arch not in {"x64", "arm64"}:
+        raise ValueError("Unsupported platform or architecture")
+    if platform != "macos" and arch != "x64":
+        raise ValueError("Windows and Linux builds currently require x64")
     version = project_version(root)
     if output.exists() and any(output.iterdir()):
         raise ValueError(f"Output directory must be empty: {output}")
     output.mkdir(parents=True, exist_ok=True)
-    prefix = f"OCI-Arm-Catcher_{version}_{platform}-x64"
+    prefix = f"OCI-Arm-Catcher_{version}_{platform}-{arch}"
     if platform == "windows":
         binaries = [(unique_bundle(target, "nsis", "*.exe"), f"{prefix}-setup.exe"),
                     (unique_bundle(target, "msi", "*.msi"), f"{prefix}-setup.msi")]
@@ -91,13 +95,15 @@ def package_artifacts(root: Path, target: Path, output: Path, platform: str) -> 
                 "No app installer is required. Settings and OCI credentials remain in\n"
                 "your user profile, not inside this folder. See README.md for setup.\n"
             ))
+    elif platform == "macos":
+        binaries = [(unique_bundle(target, "dmg", "*.dmg"), f"{prefix}.dmg")]
     else:
         binaries = [(unique_bundle(target, "deb", "*.deb"), f"{prefix}.deb"),
                     (unique_bundle(target, "rpm", "*.rpm"), f"{prefix}.rpm"),
                     (unique_bundle(target, "appimage", "*.AppImage"), f"{prefix}.AppImage")]
     for source, name in binaries:
         shutil.copy2(source, output / name)
-    checksum_manifest(output, f"SHA256SUMS-{platform}-x64.txt")
+    checksum_manifest(output, f"SHA256SUMS-{platform}-{arch}.txt")
     return sorted(output.iterdir())
 
 
@@ -108,7 +114,8 @@ def main() -> None:
     meta.add_argument("--tag")
     meta.add_argument("--github-output", action="store_true")
     package = sub.add_parser("package")
-    package.add_argument("--platform", required=True, choices=["windows", "linux"])
+    package.add_argument("--platform", required=True, choices=["windows", "linux", "macos"])
+    package.add_argument("--arch", choices=["x64", "arm64"], default="x64")
     package.add_argument("--target-dir", type=Path, default=ROOT / "pc/src-tauri/target/release")
     package.add_argument("--output-dir", type=Path, default=ROOT / "release-artifacts")
     checksum = sub.add_parser("checksums")
@@ -121,7 +128,7 @@ def main() -> None:
                 output.writelines(f"{key}={value}\n" for key, value in result.items())
         print(json.dumps(result, indent=2))
     elif args.command == "package":
-        for path in package_artifacts(ROOT, args.target_dir, args.output_dir, args.platform):
+        for path in package_artifacts(ROOT, args.target_dir, args.output_dir, args.platform, args.arch):
             print(path)
     else:
         print(checksum_manifest(args.directory))
