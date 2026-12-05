@@ -109,14 +109,14 @@ OCI Catcher is a local-first Oracle Cloud ARM instance launcher built with **Tau
 
 | 系统 | 文件名示例 | 使用方式 |
 | --- | --- | --- |
-| Windows x64 | `OCI-Arm-Catcher_1.0.1_windows-x64-setup.exe` | NSIS 安装向导，适合常规安装 |
-| Windows x64 | `OCI-Arm-Catcher_1.0.1_windows-x64-setup.msi` | MSI 安装包，适合需要 MSI 的环境 |
-| Windows x64 | `OCI-Arm-Catcher_1.0.1_windows-x64-portable.zip` | 解压后运行 `OCI-Arm-Catcher.exe`，无需安装本应用 |
-| Debian / Ubuntu x64 | `OCI-Arm-Catcher_1.0.1_linux-x64.deb` | 使用 APT / 图形化包管理器安装 |
-| Fedora 等 RPM 系统 x64 | `OCI-Arm-Catcher_1.0.1_linux-x64.rpm` | 使用 DNF / 图形化包管理器安装，需满足发行版依赖 |
-| Linux x64 | `OCI-Arm-Catcher_1.0.1_linux-x64.AppImage` | 赋予执行权限后运行；不是任意发行版都兼容 |
-| macOS Intel | `OCI-Arm-Catcher_1.0.1_macos-x64.dmg` | 打开磁盘映像，将应用拖入 Applications |
-| macOS Apple Silicon | `OCI-Arm-Catcher_1.0.1_macos-arm64.dmg` | M 系列芯片使用 ARM64 原生版本 |
+| Windows x64 | `OCI-Arm-Catcher_1.0.2_windows-x64-setup.exe` | NSIS 安装向导，适合常规安装 |
+| Windows x64 | `OCI-Arm-Catcher_1.0.2_windows-x64-setup.msi` | MSI 安装包，适合需要 MSI 的环境 |
+| Windows x64 | `OCI-Arm-Catcher_1.0.2_windows-x64-portable.zip` | 解压后运行 `OCI-Arm-Catcher.exe`，无需安装本应用 |
+| Debian / Ubuntu x64 | `OCI-Arm-Catcher_1.0.2_linux-x64.deb` | 使用 APT / 图形化包管理器安装 |
+| Fedora 等 RPM 系统 x64 | `OCI-Arm-Catcher_1.0.2_linux-x64.rpm` | 使用 DNF / 图形化包管理器安装，需满足发行版依赖 |
+| Linux x64 | `OCI-Arm-Catcher_1.0.2_linux-x64.AppImage` | 赋予执行权限后运行；不是任意发行版都兼容 |
+| macOS Intel | `OCI-Arm-Catcher_1.0.2_macos-x64.dmg` | 打开磁盘映像，将应用拖入 Applications |
+| macOS Apple Silicon | `OCI-Arm-Catcher_1.0.2_macos-arm64.dmg` | M 系列芯片使用 ARM64 原生版本 |
 
 文件中的版本号以实际 Release 为准。流水线提供 Windows / Linux x64 和 macOS Intel / Apple Silicon 两种架构；暂未提供 Windows / Linux ARM64 包。新增格式须在包含相关构建改动的提交上运行流水线后才会出现在下载页。
 
@@ -151,26 +151,26 @@ OCI Catcher is a local-first Oracle Cloud ARM instance launcher built with **Tau
 Ubuntu / Debian 安装示例，请把文件名替换为实际下载版本：
 
 ```bash
-sudo apt install ./OCI-Arm-Catcher_1.0.1_linux-x64.deb
+sudo apt install ./OCI-Arm-Catcher_1.0.2_linux-x64.deb
 ```
 
 RPM 系统示例：
 
 ```bash
-sudo dnf install ./OCI-Arm-Catcher_1.0.1_linux-x64.rpm
+sudo dnf install ./OCI-Arm-Catcher_1.0.2_linux-x64.rpm
 ```
 
 AppImage 示例：
 
 ```bash
-chmod +x OCI-Arm-Catcher_1.0.1_linux-x64.AppImage
-./OCI-Arm-Catcher_1.0.1_linux-x64.AppImage
+chmod +x OCI-Arm-Catcher_1.0.2_linux-x64.AppImage
+./OCI-Arm-Catcher_1.0.2_linux-x64.AppImage
 ```
 
 Linux CI 使用 Ubuntu 22.04 构建，以兼顾较老系统的兼容性；运行环境需要图形桌面及适用的 WebKitGTK 4.1 等依赖。AppImage 也依赖宿主内核、glibc、图形环境和部分系统库，不能视为通用静态二进制。若系统缺少 FUSE，可尝试该格式支持的解压运行方式：
 
 ```bash
-./OCI-Arm-Catcher_1.0.1_linux-x64.AppImage --appimage-extract-and-run
+./OCI-Arm-Catcher_1.0.2_linux-x64.AppImage --appimage-extract-and-run
 ```
 
 托盘是否显示取决于桌面环境的 AppIndicator 支持。不要把桌面客户端直接当作无图形环境的 Linux 服务运行。
@@ -188,13 +188,13 @@ sha256sum -c SHA256SUMS.txt
 如果只下载一个文件，可以计算该文件摘要，与清单中的对应行比较：
 
 ```bash
-sha256sum OCI-Arm-Catcher_1.0.1_linux-x64.deb
+sha256sum OCI-Arm-Catcher_1.0.2_linux-x64.deb
 ```
 
 Windows PowerShell：
 
 ```powershell
-Get-FileHash .\OCI-Arm-Catcher_1.0.1_windows-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\OCI-Arm-Catcher_1.0.2_windows-x64-portable.zip -Algorithm SHA256
 ```
 
 ## 首次配置与快速开始
@@ -432,8 +432,10 @@ macOS，在 `pc` 目录（按当前 Mac 架构原生构建）：
 
 ```bash
 npm ci
-APPLE_SIGNING_IDENTITY=- npm run tauri -- build --ci --bundles dmg -- --locked
+APPLE_SIGNING_IDENTITY=- npm run tauri -- build --ci --bundles app,dmg -- --locked
 ```
+
+macOS 使用 `app,dmg` 同时保留应用和磁盘映像；仅指定 `dmg` 时，Tauri 会清理中间 `.app`，无法执行后续签名与架构校验。发布脚本仍只收集 DMG 安装文件。
 
 Tauri 默认输出到 `pc/src-tauri/target/release/bundle/`。从仓库根目录运行下面的脚本，可按发布规范收集产物；Windows 还会生成包含程序和说明文件的免安装 ZIP：
 

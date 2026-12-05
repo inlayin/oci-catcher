@@ -1,6 +1,6 @@
 [package]
 name = "oci-arm-catcher-pc"
-version = "1.0.1"
+version = "1.0.2"
 description = "OCI Arm Catcher desktop console for Windows, Linux and macOS"
 authors = ["OCI Arm Catcher"]
 edition = "2021"

@@ -85,12 +85,14 @@ jobs:
             target: x86_64-unknown-linux-gnu
           - platform: macos
             runner: macos-15-intel
-            bundles: dmg
+            # Retain .app for codesign/lipo verification; dmg alone cleans it up.
+            bundles: app,dmg
             arch: x64
             target: x86_64-apple-darwin
           - platform: macos
             runner: macos-15
-            bundles: dmg
+            # Retain .app for codesign/lipo verification; dmg alone cleans it up.
+            bundles: app,dmg
             arch: arm64
             target: aarch64-apple-darwin
     runs-on: ${{ matrix.runner }}
@@ -158,7 +160,7 @@ jobs:
           from pathlib import Path
           import subprocess
           apps = list(Path(f"pc/src-tauri/target/{os.environ['TARGET']}/release/bundle/macos").glob("*.app"))
-          assert len(apps) == 1, f"Expected one .app bundle, got {apps}"
+          assert len(apps) == 1, f"Expected one .app bundle (build with --bundles app,dmg), got {apps}"
           subprocess.run(["codesign", "--verify", "--deep", "--strict", str(apps[0])], check=True)
           binary = apps[0] / "Contents/MacOS/oci-arm-catcher-pc"
           architectures = subprocess.check_output(["lipo", "-archs", str(binary)], text=True).split()
