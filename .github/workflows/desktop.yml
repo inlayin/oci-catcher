@@ -159,8 +159,17 @@ jobs:
           import os
           from pathlib import Path
           import subprocess
-          apps = list(Path(f"pc/src-tauri/target/{os.environ['TARGET']}/release/bundle/macos").glob("*.app"))
-          assert len(apps) == 1, f"Expected one .app bundle (build with --bundles app,dmg), got {apps}"
+          bundle_root = Path(f"pc/src-tauri/target/{os.environ['TARGET']}/release/bundle")
+          apps = [path for path in (bundle_root / "macos").glob("*.app") if path.is_dir()]
+          if len(apps) != 1:
+              available = sorted(str(path) for path in bundle_root.glob("*/*"))
+              raise RuntimeError(
+                  f"Expected one retained .app in {bundle_root / 'macos'}, got {apps}. "
+                  "Build with --bundles app,dmg: Tauri removes the intermediate .app when only dmg is requested. "
+                  "Re-running an old tag still uses that tag's workflow; run the corrected commit. "
+                  f"Available bundles: {available}"
+              )
+          print(f"Verifying {apps[0]}", flush=True)
           subprocess.run(["codesign", "--verify", "--deep", "--strict", str(apps[0])], check=True)
           binary = apps[0] / "Contents/MacOS/oci-arm-catcher-pc"
           architectures = subprocess.check_output(["lipo", "-archs", str(binary)], text=True).split()
