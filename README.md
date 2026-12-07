@@ -432,8 +432,10 @@ macOS，在 `pc` 目录（按当前 Mac 架构原生构建）：
 
 ```bash
 npm ci
-APPLE_SIGNING_IDENTITY=- npm run tauri -- build --ci --bundles dmg -- --locked
+APPLE_SIGNING_IDENTITY=- npm run tauri -- build --ci --bundles app,dmg -- --locked
 ```
+
+macOS 使用 `app,dmg` 同时保留应用和磁盘映像；仅指定 `dmg` 时，Tauri 会清理中间 `.app`，无法执行后续签名与架构校验。发布脚本仍只收集 DMG 安装文件。
 
 Tauri 默认输出到 `pc/src-tauri/target/release/bundle/`。从仓库根目录运行下面的脚本，可按发布规范收集产物；Windows 还会生成包含程序和说明文件的免安装 ZIP：
 
