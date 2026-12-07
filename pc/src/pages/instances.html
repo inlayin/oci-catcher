@@ -28,6 +28,7 @@
           </section>
 
           <section class="grid split-8-4 section-gap instance-layout">
+            <div class="instance-main">
             <div class="card table-card">
               <div class="card-head">
                 <div>
@@ -88,10 +89,7 @@
               </div>
             </div>
 
-            <div class="card" id="instance-detail" data-selected=""></div>
-          </section>
-
-          <section class="grid split-7-5 section-gap">
+          <section class="grid cols-2 section-gap instance-metrics">
             <div class="card" id="inst-risk-card">
               <div class="card-head">
                 <div>
@@ -148,7 +146,11 @@
             </div>
           </section>
 
+            </div>
+            <aside class="card" id="instance-detail" data-selected="" aria-label="实例详情"></aside>
+          </section>
+
           <footer class="app-foot">
-            <span>OCI Arm Catcher v1.0.1 · MIT 协议</span>
+            <span>OCI Arm Catcher v1.0.2 · MIT 协议</span>
             <span>资源数据来自 OCI API · 只读展示</span>
           </footer>

@@ -19,6 +19,25 @@ import {
   toast,
 } from "../ui";
 
+const pendingActions = new Map<string, string>();
+let listVersion = 0;
+function syncActionButtons(root: HTMLElement) {
+  root.querySelectorAll<HTMLButtonElement>('button[data-id][data-action]').forEach(button => {
+    if (!["START", "STOP", "SOFTRESET", "TERMINATE"].includes(button.dataset.action || "")) return;
+    const busy = pendingActions.has(button.dataset.id || "");
+    button.disabled = busy;
+    if (busy) {
+      button.dataset.idleLabel ??= button.innerHTML;
+      button.innerHTML = '<span class="inline-spinner"></span>处理中…';
+    } else if (button.dataset.idleLabel) {
+      button.innerHTML = button.dataset.idleLabel;
+      delete button.dataset.idleLabel;
+    }
+    button.setAttribute("aria-busy", String(busy));
+    button.title = busy ? "操作已提交或正在处理中，请等待状态刷新" : "";
+  });
+}
+
 let filter: "all" | "running" | "stopped" = "all";
 let selectedId: string | null = null;
 let riskyLoading = false;
@@ -166,6 +185,11 @@ function renderDetail(root: HTMLElement) {
   const card = q(root, "#instance-detail");
   if (!card) return;
   const selected = selectedInstance();
+  const sameSelection = card.dataset.selected === selected?.id;
+  const scrollTop = sameSelection ? card.querySelector('.instance-detail-body')?.scrollTop ?? 0 : 0;
+  const sections = sameSelection ? Array.from(card.querySelectorAll<HTMLDetailsElement>('.instance-section')).map(el => el.open) : [];
+  card.dataset.selected = selected?.id || "";
+
   if (!selected) {
     card.innerHTML = `${cardHead("实例详情", "—", "", false)}${emptyBlock("server", "选择一台实例", "在列表中选择实例查看网络、存储与 SSH 连接信息。")}`;
     return;
@@ -221,6 +245,10 @@ function renderDetail(root: HTMLElement) {
       <div class="detail-actions">${actions}<button class="btn btn-danger" type="button" data-action="TERMINATE" data-id="${escapeHtml(instance.id)}"><i data-lucide="trash-2"></i>终止</button></div>
       <button class="btn btn-soft" type="button" style="width:100%;margin-top:8px" data-action="console"><i data-lucide="external-link"></i>打开此实例的 OCI 页面</button>
     </div>`;
+  card.querySelectorAll<HTMLDetailsElement>('.instance-section').forEach((el, index) => { if (sections[index] !== undefined) el.open = sections[index]; });
+  const body = card.querySelector('.instance-detail-body'); if (body) body.scrollTop = scrollTop;
+  syncActionButtons(root);
+
 }
 
 async function loadDetails(root: HTMLElement, instance: InstanceInfo | null) {
@@ -237,7 +265,7 @@ async function loadDetails(root: HTMLElement, instance: InstanceInfo | null) {
     detailsError = String(error);
   } finally {
     if (version === detailVersion && root.isConnected) {
-      detailsLoading = false; renderDetail(root); refreshIcons();
+      detailsLoading = false; renderDetail(root); syncActionButtons(root); refreshIcons();
     }
   }
 }
@@ -366,6 +394,7 @@ function render(root: HTMLElement) {
   renderDetail(root);
   renderRisk(root, currentRisk);
   renderQuota(root);
+  syncActionButtons(root);
   refreshIcons();
 }
 
@@ -373,12 +402,14 @@ let currentRisk: IdleRisk | null = null;
 let riskVersion = 0;
 
 async function loadInstances(root: HTMLElement, quiet = true) {
+  const version = ++listVersion;
   try {
     const instances = await api.listInstances();
-    if (!root.isConnected) return;
+    if (!root.isConnected || version !== listVersion) return;
+    if (details) { const updated = instances.find(item => item.id === details?.instance.id); if (updated) details.instance.state = updated.state; }
     setInstances(instances);
     const quota = await api.getFreeQuota().catch(() => null);
-    if (!root.isConnected) return;
+    if (!root.isConnected || version !== listVersion) return;
     setQuota(quota);
     render(root);
     if (!quiet) toast(quota ? "实例与额度已刷新" : "实例已刷新，额度读取失败，请重试", quota ? "success" : "warning");
@@ -420,25 +451,26 @@ async function loadRisk(root: HTMLElement, instance: InstanceInfo | null) {
 
 async function doAction(root: HTMLElement, action: string, id: string) {
   const instance = state.instances.find((i) => i.id === id);
-  if (!instance) return;
-  if (action === "TERMINATE") {
-    const ok = await confirmDialog({
-      title: "终止实例",
-      message: `将终止 ${instance.displayName} 并删除其启动盘。此操作不可撤销，确认继续？`,
-      confirmText: "终止实例",
-      danger: true,
-    });
-    if (!ok) return;
-  }
-  if (action === "STOP") {
-    const ok = await confirmDialog({
-      title: "停止实例",
-      message: `停止 ${instance.displayName}？启动盘会保留，但仍占用块存储额度。`,
-      confirmText: "停止",
-    });
-    if (!ok) return;
-  }
+  if (!instance || pendingActions.has(id)) return;
+  pendingActions.set(id, action); syncActionButtons(root);
   try {
+    if (action === "TERMINATE") {
+      const ok = await confirmDialog({
+        title: "终止实例",
+        message: `将终止 ${instance.displayName} 并删除其启动盘。此操作不可撤销，确认继续？`,
+        confirmText: "终止实例",
+        danger: true,
+      });
+      if (!ok) return;
+    }
+    if (action === "STOP") {
+      const ok = await confirmDialog({
+        title: "停止实例",
+        message: `停止 ${instance.displayName}？启动盘会保留，但仍占用块存储额度。`,
+        confirmText: "停止",
+      });
+      if (!ok) return;
+    }
     await api.instanceAction(id, action);
     const labels: Record<string, string> = {
       START: "启动",
@@ -447,13 +479,29 @@ async function doAction(root: HTMLElement, action: string, id: string) {
       TERMINATE: "终止",
     };
     toast(`${labels[action] ?? action}指令已提交`, "success");
-    window.setTimeout(() => loadInstances(root, true), 1800);
+    // Poll reads only. Never retry a power request after an uncertain result.
+    const finalState: Record<string, string> = { START: "Running", STOP: "Stopped", SOFTRESET: "Running", TERMINATE: "Terminated" };
+    let settled = false;
+    for (let attempt = 0; attempt < 10 && root.isConnected; attempt++) {
+      await new Promise(resolve => window.setTimeout(resolve, 3000));
+      if (!root.isConnected) break;
+      await loadInstances(root);
+      const updated = state.instances.find(item => item.id === id);
+      if ((action === "TERMINATE" && !updated) || (updated?.state === finalState[action] && (action !== "SOFTRESET" || attempt >= 1))) { settled = true; break; }
+    }
+    if (root.isConnected && !settled) toast("指令已提交，实例尚未到达目标状态，请稍后刷新确认", "info", 7000);
+    if (root.isConnected && selectedInstance()?.id === id) await loadDetails(root, selectedInstance());
   } catch (error) {
-    toast(String(error), "error");
+    toast(String(error), "error", 12000);
+  } finally {
+    pendingActions.delete(id);
+    window.dispatchEvent(new CustomEvent("app:instance-action"));
+    if (root.isConnected) { render(root); }
   }
 }
 
 export async function mount(root: HTMLElement): Promise<() => void> {
+  ++listVersion;
   filter = "all";
   details = null; detailsError = ""; detailsLoading = false;
   root.innerHTML = tpl;
@@ -461,6 +509,7 @@ export async function mount(root: HTMLElement): Promise<() => void> {
 
   const offs = [
     on<InstanceInfo[]>(EVT.instances, () => render(root)),
+    on("app:instance-action", () => render(root)),
     on<TaskConfig>(EVT.config, () => { render(root); void loadDetails(root, selectedInstance()); }),
   ];
 
@@ -592,6 +641,7 @@ export async function mount(root: HTMLElement): Promise<() => void> {
     ++detailVersion;
     details = null;
     root.removeEventListener("click", onClickRefresh);
+    ++listVersion;
     ++riskVersion;
     currentRisk = null;
     riskyLoading = false;

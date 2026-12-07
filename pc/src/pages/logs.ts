@@ -96,15 +96,20 @@ function renderFooter(root: HTMLElement) {
   if (followText) followText.textContent = follow ? "实时跟随已开启" : "实时跟随已暂停";
 }
 
+let loadVersion = 0;
 async function load(root: HTMLElement, flash = false) {
+  const version = ++loadVersion;
+  const request = { ...filter };
   try {
-    lastPage = await api.readLogs(filter);
+    const result = await api.readLogs(request);
+    if (version !== loadVersion || !root.isConnected) return;
+    lastPage = result;
     renderRows(root);
     renderFooter(root);
     refreshIcons();
     if (flash) toast("日志已刷新", "success");
   } catch (error) {
-    toast(String(error), "error");
+    if (version === loadVersion && root.isConnected) toast(String(error), "error");
   }
 }
 
@@ -130,19 +135,27 @@ function exportDialog(root: HTMLElement) {
   handle.overlay.querySelectorAll<HTMLElement>("[data-format]").forEach((button) => {
     button.addEventListener("click", async () => {
       const format = button.dataset.format as "txt" | "json";
+      if (handle.overlay.getAttribute("aria-busy") === "true") return;
+      handle.overlay.setAttribute("aria-busy", "true");
+      handle.overlay.querySelectorAll<HTMLButtonElement>("[data-format]").forEach(el => el.disabled = true);
+      const request = { ...filter };
       try {
-        const path = await api.exportLogs(filter, format);
+        const path = await api.exportLogs(request, format);
         handle.close();
         toast(`日志已导出：${path}`, "success", 7000);
         load(root).catch(() => undefined);
       } catch (error) {
         toast(String(error), "error");
+      } finally {
+        handle.overlay.removeAttribute("aria-busy");
+        handle.overlay.querySelectorAll<HTMLButtonElement>("[data-format]").forEach(el => el.disabled = false);
       }
     });
   });
 }
 
 export async function mount(root: HTMLElement): Promise<() => void> {
+  ++loadVersion;
   root.innerHTML = tpl;
   lastPage = null;
   filter = { search: "", level: "all", source: "all", sinceHours: null, page: 1, pageSize: 100 };
@@ -259,6 +272,7 @@ export async function mount(root: HTMLElement): Promise<() => void> {
 
   await load(root);
   return () => {
+    ++loadVersion;
     off();
     root.removeEventListener("click", onClick);
     source?.removeEventListener("change", onSource);

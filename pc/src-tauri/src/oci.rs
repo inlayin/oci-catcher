@@ -688,23 +688,39 @@ pub fn instance_details(config: &TaskConfig, id: &str, key_paths: &[PathBuf]) ->
     Ok(InstanceDetails { instance, region, fault_domain, launch_mode, image_name, operating_system, default_username, networks, boot_volumes, ssh, warnings })
 }
 
-pub fn instance_action(config: &TaskConfig, instance_id: &str, action: &str) -> Result<(), String> {
-    let client = client_for(config)?;
+fn instance_action_request(instance_id: &str, action: &str) -> Result<(oci_request_signer::Method, String), String> {
+    checked_instance_id(instance_id)?;
     let action = action.to_ascii_uppercase();
-    if !matches!(action.as_str(), "START" | "STOP" | "SOFTRESET" | "TERMINATE") {
-        return Err(format!("不支持的操作：{action}"));
+    match action.as_str() {
+        "START" | "STOP" | "SOFTRESET" => Ok((oci_request_signer::Method::Post,
+            format!("{API}/instances/{instance_id}?action={action}"))),
+        // Keep the explicit boot-volume policy consistent with the confirmation dialog.
+        "TERMINATE" => Ok((oci_request_signer::Method::Delete,
+            format!("{API}/instances/{instance_id}?preserveBootVolume=false"))),
+        _ => Err(format!("不支持的操作：{action}")),
     }
-    let path = format!("{API}/instances/{instance_id}?action={action}");
-    client
-        .request(
-            oci_request_signer::Method::Post,
-            "iaas",
-            &path,
-            None,
-            &[("if-match", "*")],
-        )
-        .map(|_| ())
-        .map_err(error_text)
+}
+
+fn instance_action_with_client(client: &Client, instance_id: &str, action: &str) -> Result<(), String> {
+    let (method, path) = instance_action_request(instance_id, action)?;
+    let body = if matches!(method, oci_request_signer::Method::Post) { Some(b"{}".as_slice()) } else { None };
+    // if-match only accepts an actual resource ETag; '*' is not a fetched ETag.
+    client.request(method, "iaas", &path, body, &[]).map(|_| ()).map_err(|error| {
+        let raw = error_text(error);
+        let hint = if raw.contains("409") || raw.contains("IncorrectState") || raw.contains("Conflict") {
+            "实例可能正在启动、停止或处理其他操作，请刷新状态后重试。"
+        } else if raw.contains("401") { "请在配置页重新校验 OCI API 凭据。" }
+        else if raw.contains("403") || raw.contains("404") || raw.contains("NotAuthorized") {
+            "请检查实例所属区域、OCI Profile 和 IAM 实例管理权限。"
+        } else if raw.contains("412") { "实例状态已变化，请刷新后重试。" }
+        else { "请刷新实例状态，并到日志页查看错误详情；网络超时后请先确认 OCI 是否已接收操作。" };
+        format!("实例操作失败：{raw}\n{hint}")
+    })
+}
+
+pub fn instance_action(config: &TaskConfig, instance_id: &str, action: &str) -> Result<(), String> {
+    instance_action_request(instance_id, action)?;
+    instance_action_with_client(&client_for(config)?, instance_id, action)
 }
 
 fn volume_gbs(volumes: &[RawVolume]) -> u64 {
@@ -1008,6 +1024,55 @@ mod quota_tests {
         std::fs::remove_file(path).unwrap();
         assert_eq!(result.unwrap(), (150.0, 50.0));
         server.join().unwrap();
+    }
+
+    #[test]
+    fn lifecycle_requests_use_correct_methods_bodies_and_no_wildcard_etag() {
+        use std::io::{BufRead, BufReader, Read, Write};
+        use std::net::TcpListener;
+        use rsa::pkcs8::EncodePrivateKey;
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let endpoint = format!("http://{}", listener.local_addr().unwrap());
+        let server = std::thread::spawn(move || {
+            for action in ["START", "STOP", "SOFTRESET", "TERMINATE", "CONFLICT"] {
+                let (mut stream, _) = listener.accept().unwrap();
+                stream.set_read_timeout(Some(std::time::Duration::from_secs(5))).unwrap();
+                let mut reader = BufReader::new(stream.try_clone().unwrap());
+                let mut line = String::new(); reader.read_line(&mut line).unwrap();
+                let expected = if action == "TERMINATE" { "DELETE /20160918/instances/ocid1.instance.oc1.test?preserveBootVolume=false".into() }
+                    else { format!("POST /20160918/instances/ocid1.instance.oc1.test?action={}", if action == "CONFLICT" { "STOP" } else { action }) };
+                assert!(line.starts_with(&expected), "{line}");
+                let mut length = 0;
+                loop {
+                    line.clear(); reader.read_line(&mut line).unwrap();
+                    if line.trim().is_empty() { break; }
+                    assert!(!line.to_lowercase().starts_with("if-match:"));
+                    if let Some(value) = line.to_lowercase().strip_prefix("content-length:") { length = value.trim().parse::<usize>().unwrap(); }
+                }
+                let mut body = vec![0; length]; reader.read_exact(&mut body).unwrap();
+                assert_eq!(body, if action == "TERMINATE" { b"".as_slice() } else { b"{}".as_slice() });
+                let response = if action == "CONFLICT" { "HTTP/1.1 409 Conflict\r\nContent-Type: application/json\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}" } else if action == "TERMINATE" { "HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n" }
+                    else { "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}" };
+                stream.write_all(response.as_bytes()).unwrap();
+            }
+        });
+        let key = rsa::RsaPrivateKey::new(&mut rand::thread_rng(), 2048).unwrap();
+        let path = std::env::temp_dir().join(format!("oci-actions-{:032x}.pem",rand::random::<u128>()));
+        std::fs::write(&path,key.to_pkcs8_pem(rsa::pkcs8::LineEnding::LF).unwrap().as_bytes()).unwrap();
+        let profile = Profile { user:"user".into(),tenancy:"tenancy".into(),fingerprint:"aa:bb".into(),region:"test-region".into(),key_file:path.clone(),pass_phrase:None };
+        let client = Client::builder(&profile).endpoint(Some(endpoint)).timeouts(std::time::Duration::from_secs(5),std::time::Duration::from_secs(5)).build().unwrap();
+        std::fs::remove_file(path).unwrap();
+        for action in ["START","STOP","SOFTRESET","TERMINATE"] { instance_action_with_client(&client,"ocid1.instance.oc1.test",action).unwrap(); }
+        let error = instance_action_with_client(&client,"ocid1.instance.oc1.test","STOP").unwrap_err();
+        assert!(error.contains("409") && error.contains("刷新状态"), "{error}");
+        server.join().unwrap();
+    }
+
+    #[test]
+    fn lifecycle_rejects_invalid_ids_and_actions_before_any_request() {
+        assert!(instance_action_request("ocid1.instance.test?action=STOP","START").is_err());
+        assert!(instance_action_request("ocid1.instance.test","DELETE").is_err());
+        assert!(instance_action_request("ocid1.instance.test","start").is_ok());
     }
 
     #[test]

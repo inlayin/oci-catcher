@@ -33,14 +33,18 @@ function defaultSettings(): Settings {
 }
 
 function currentSettings(): Settings {
-  return state.settings ?? defaultSettings();
+  return structuredClone(state.settings ?? defaultSettings());
 }
 
 function setSwitch(el: Element | null, value: boolean) {
   el?.setAttribute("aria-checked", String(value));
 }
 
+let settingsSaving = false;
 async function persistSettings(root: HTMLElement, next: Settings, message?: string) {
+  if (settingsSaving) return;
+  settingsSaving = true;
+  root.querySelectorAll<HTMLButtonElement>(".switch").forEach(button => button.disabled = true);
   try {
     state.settings = await api.saveSettings(next);
     void maybeCheckForUpdates();
@@ -48,7 +52,11 @@ async function persistSettings(root: HTMLElement, next: Settings, message?: stri
   } catch (error) {
     toast(String(error), "error");
   }
-  syncSwitches(root);
+  settingsSaving = false;
+  if (root.isConnected) {
+    root.querySelectorAll<HTMLButtonElement>(".switch").forEach(button => button.disabled = false);
+    syncSwitches(root);
+  }
 }
 
 function syncSwitches(root: HTMLElement) {
@@ -242,6 +250,8 @@ export async function mount(root: HTMLElement): Promise<() => void> {
         else await disable();
       } catch (error) {
         toast(`开机自启设置失败：${String(error)}`, "warning");
+        syncSwitches(root);
+        return;
       }
       await persistSettings(root, next, "运行设置已保存");
       return;

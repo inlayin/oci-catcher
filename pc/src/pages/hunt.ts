@@ -29,6 +29,14 @@ function isLive(status: string | undefined): boolean {
 }
 
 let clearedAt = 0;
+let taskActionBusy = false;
+async function runTaskAction(root: HTMLElement, action: () => Promise<void>) {
+  if (taskActionBusy) return;
+  taskActionBusy = true; renderActions(root); refreshIcons();
+  try { await action(); }
+  finally { taskActionBusy = false; if (root.isConnected) { renderActions(root); refreshIcons(); } }
+}
+
 
 function adStatusMeta(status: string): { label: string; tone: string } {
   switch (status) {
@@ -58,6 +66,10 @@ function renderActions(root: HTMLElement) {
       <button class="btn btn-ghost" type="button" data-action="edit"><i data-lucide="sliders-horizontal"></i>编辑配置</button>
       <button class="btn btn-primary" type="button" data-action="start"><i data-lucide="play"></i>开始抢机</button>`;
   }
+  host.querySelectorAll<HTMLButtonElement>('button[data-action]').forEach(button => {
+    button.disabled = taskActionBusy;
+    button.setAttribute("aria-busy", String(taskActionBusy));
+  });
 }
 
 function renderRunCard(root: HTMLElement) {
@@ -355,13 +367,13 @@ export async function mount(root: HTMLElement): Promise<() => void> {
     if (!actionEl) return;
     switch (actionEl.dataset.action) {
       case "start":
-        await startTask(root);
+        await runTaskAction(root, () => startTask(root));
         break;
       case "stop":
-        await stopTask();
+        await runTaskAction(root, stopTask);
         break;
       case "retry":
-        await retryNow();
+        await runTaskAction(root, retryNow);
         break;
       case "edit":
         navigate("config");
